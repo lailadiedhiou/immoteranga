@@ -7,7 +7,6 @@ Plateforme immobilière moderne conçue pour faciliter la recherche, la vente et
 ## 🔗 Lien du dépôt
 
 - **Dépôt GitHub / GitLab** : [https://github.com/lailadiedhiou/immoteranga](https://github.com/lailadiedhiou/immoteranga)  
-*(Pensez à adapter l'URL selon votre organisation ou votre compte)*
 
 ---
 
