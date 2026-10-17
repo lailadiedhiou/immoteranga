@@ -1,0 +1,1 @@
+export interface Utilisateur {  id: number;  email: string;  prenom: string;  nom: string;  telephone?: string;  role: string;  actif: boolean;  dateInscription?: string;  photoUrl?: string;  adresse?: string;  ville?: string;  pays?: string;  description?: string;}
