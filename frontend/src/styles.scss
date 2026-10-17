@@ -1,9 +1,9 @@
-/* ===== Leaflet CSS (carte interactive OpenStreetMap) ===== */
-@import 'leaflet/dist/leaflet.css';
+// ===== Leaflet CSS (carte interactive OpenStreetMap) =====
+@use 'leaflet/dist/leaflet.css';
 
 /* ===== Angular Material Prebuilt Theme ===== */
 @use '@angular/material' as mat;
-@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@use '@angular/material/prebuilt-themes/indigo-pink.css';
 
 /* ===== CSS Custom Properties ===== */
 :root {
