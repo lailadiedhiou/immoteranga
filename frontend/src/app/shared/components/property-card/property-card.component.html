@@ -1,0 +1,82 @@
+<article class="property-card card">
+  <!-- Image Section -->
+  <div class="property-card__image-wrapper">
+    <img
+      *ngIf="mainPhoto; else placeholder"
+      [src]="mainPhoto"
+      [alt]="property.titre"
+      class="property-card__image"
+      loading="lazy"
+    />
+    <ng-template #placeholder>
+      <div class="property-card__placeholder">
+        <mat-icon>domain</mat-icon>
+      </div>
+    </ng-template>
+
+    <!-- Badges overlay -->
+    <div class="property-card__badges">
+      <span [class]="operationBadgeClass">{{ operationLabel }}</span>
+      <span *ngIf="property.disponibilite !== Disponibilite.DISPONIBLE" [class]="disponibiliteBadgeClass">
+        {{ disponibiliteLabel }}
+      </span>
+    </div>
+
+    <!-- Favorite button -->
+    <button
+      *ngIf="showActions"
+      class="property-card__favorite"
+      (click)="onToggleFavorite($event)"
+      [matTooltip]="isFavorited ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+      [attr.aria-label]="isFavorited ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+    >
+      <mat-icon>{{ isFavorited ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+  </div>
+
+  <!-- Content Section -->
+  <div class="property-card__content">
+    <!-- Price -->
+    <div class="property-card__price">{{ formattedPrice }}</div>
+
+    <!-- Title -->
+    <h3 class="property-card__title">
+      <a
+        *ngIf="showActions; else titleOnly"
+        [routerLink]="['/property', property.id]"
+        class="property-card__link"
+      >
+        {{ property.titre }}
+      </a>
+      <ng-template #titleOnly>{{ property.titre }}</ng-template>
+    </h3>
+
+    <!-- Location -->
+    <div class="property-card__location">
+      <mat-icon>location_on</mat-icon>
+      <span>{{ locationText }}</span>
+    </div>
+
+    <!-- Details -->
+    <div class="property-card__details">
+      <div class="property-card__detail" *ngIf="property.surface">
+        <mat-icon>square_foot</mat-icon>
+        <span>{{ property.surface }} m²</span>
+      </div>
+      <div class="property-card__detail">
+        <mat-icon>apartment</mat-icon>
+        <span>{{ typeBienLabel }}</span>
+      </div>
+      <div class="property-card__detail" *ngIf="property.nombreChambres">
+        <mat-icon>bed</mat-icon>
+        <span>{{ property.nombreChambres }} {{ property.nombreChambres > 1 ? 'pièces' : 'pièce' }}</span>
+      </div>
+    </div>
+
+    <!-- Category tag -->
+    <div class="property-card__category" *ngIf="property.categorieNom">
+      <mat-icon>label</mat-icon>
+      <span>{{ property.categorieNom }}</span>
+    </div>
+  </div>
+</article>

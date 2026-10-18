@@ -1,0 +1,85 @@
+:host {
+  display: block;
+}
+
+.search-filters {
+  padding: 1.5rem;
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+
+    & > *:last-child {
+      // if only 2 items in a row, don't stretch the last one to fill 3 cols
+    }
+  }
+
+  &__row:nth-child(2) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &__row:nth-child(3) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  &__field {
+    min-width: 0;
+
+    &--wide {
+      grid-column: span 1;
+    }
+  }
+
+  &__mat-field {
+    width: 100%;
+
+    ::ng-deep .mdc-text-field--outlined {
+      border-radius: var(--radius-md);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border-light);
+    margin-top: 0.5rem;
+  }
+}
+
+// ===== Responsive =====
+@media (max-width: 1024px) {
+  .search-filters {
+    &__row,
+    &__row:nth-child(2),
+    &__row:nth-child(3) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .search-filters {
+    &__row,
+    &__row:nth-child(2),
+    &__row:nth-child(3) {
+      grid-template-columns: 1fr;
+    }
+
+    &__actions {
+      flex-direction: column;
+    }
+
+    &__actions .btn {
+      width: 100%;
+    }
+  }
+}

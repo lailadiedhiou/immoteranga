@@ -1,0 +1,22 @@
+<div class="confirm-dialog">
+  <!-- Icon -->
+  <div class="confirm-dialog__icon" [style.color]="iconColor">
+    <mat-icon>{{ icon }}</mat-icon>
+  </div>
+
+  <!-- Title -->
+  <h2 class="confirm-dialog__title">{{ title }}</h2>
+
+  <!-- Message -->
+  <p class="confirm-dialog__message">{{ message }}</p>
+
+  <!-- Actions -->
+  <div class="confirm-dialog__actions">
+    <button class="btn btn-outline-secondary" (click)="onCancel()">
+      {{ cancelText }}
+    </button>
+    <button [class]="confirmBtnClass" (click)="onConfirm()">
+      {{ confirmText }}
+    </button>
+  </div>
+</div>
