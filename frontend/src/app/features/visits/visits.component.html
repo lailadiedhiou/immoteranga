@@ -1,0 +1,117 @@
+<app-navbar></app-navbar>
+
+<main class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="visits__header">
+    <div class="visits__header-info">
+      <h1 class="visits__title">Demandes de visite</h1>
+      <p class="visits__subtitle" *ngIf="!loading && visits.length > 0">
+        {{ visits.length }} {{ visits.length > 1 ? 'demandes' : 'demande' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Tab indicator for role -->
+  <div class="visits__role-badge" *ngIf="isOwner">
+    <mat-icon>business</mat-icon>
+    <span>Vue propriétaire — demandes reçues sur vos annonces</span>
+  </div>
+
+  <!-- Loading Skeleton -->
+  <div *ngIf="loading" class="visits__list">
+    <div *ngFor="let s of skeletonItems" class="visits__skeleton card">
+      <div class="visits__skeleton-thumb"></div>
+      <div class="visits__skeleton-body">
+        <div class="visits__skeleton-line visits__skeleton-line--title"></div>
+        <div class="visits__skeleton-line visits__skeleton-line--meta"></div>
+        <div class="visits__skeleton-line visits__skeleton-line--msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visits List -->
+  <div *ngIf="!loading && visits.length > 0" class="visits__list">
+    <div *ngFor="let visit of visits" class="visits__item card">
+      <!-- Property Thumbnail -->
+      <div class="visits__item-thumb">
+        <img *ngIf="getPropertyPhoto(visit); else noImg" [src]="getPropertyPhoto(visit)" alt="" />
+        <ng-template #noImg>
+          <div class="visits__item-thumb-placeholder">
+            <mat-icon>domain</mat-icon>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Content -->
+      <div class="visits__item-content">
+        <div class="visits__item-top">
+          <h3 class="visits__item-title">
+            <a [routerLink]="['/property', visit.annonceId]" class="visits__item-link">
+              {{ getPropertyTitle(visit) }}
+            </a>
+          </h3>
+          <span [class]="getStatusBadgeClass(visit.statut)">
+            {{ getStatusLabel(visit.statut) }}
+          </span>
+        </div>
+
+        <div class="visits__item-meta">
+          <div class="visits__item-meta-row" *ngIf="isOwner">
+            <mat-icon>person</mat-icon>
+            <span><strong>Demandeur :</strong> {{ getRequesterName(visit) }}</span>
+          </div>
+          <div class="visits__item-meta-row">
+            <mat-icon>event</mat-icon>
+            <span>{{ formatDate(visit.dateVisite) }} à {{ visit.heureVisite }}</span>
+          </div>
+          <div class="visits__item-meta-row" *ngIf="getPropertyPrice(visit)">
+            <mat-icon>payments</mat-icon>
+            <span>{{ getPropertyPrice(visit) }}</span>
+          </div>
+        </div>
+
+        <p class="visits__item-message" *ngIf="visit.message">
+          {{ visit.message }}
+        </p>
+
+        <!-- Actions for owner -->
+        <div class="visits__item-actions" *ngIf="isOwner && visit.statut === StatutVisite.EN_ATTENTE">
+          <button
+            class="btn btn-success btn-sm"
+            (click)="onAccept(visit)"
+            [disabled]="actionLoadingId === visit.id"
+          >
+            <mat-icon>check_circle</mat-icon>
+            Accepter
+          </button>
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="onRefuse(visit)"
+            [disabled]="actionLoadingId === visit.id"
+          >
+            <mat-icon>cancel</mat-icon>
+            Refuser
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="isEmpty" class="empty-state">
+    <mat-icon>event_available</mat-icon>
+    <h3>Aucune demande de visite</h3>
+    <p *ngIf="isOwner">
+      Vous n'avez pas encore reçu de demandes de visite sur vos annonces.
+    </p>
+    <p *ngIf="!isOwner">
+      Vous n'avez pas encore fait de demande de visite.
+    </p>
+    <a routerLink="/search" class="btn btn-primary mt-3">
+      <mat-icon>search</mat-icon>
+      Explorer les annonces
+    </a>
+  </div>
+</main>
+
+<app-footer></app-footer>
