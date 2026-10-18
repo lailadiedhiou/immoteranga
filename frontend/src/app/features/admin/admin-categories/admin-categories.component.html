@@ -1,0 +1,69 @@
+<app-navbar></app-navbar>
+
+<div class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="page-header d-flex justify-between align-center">
+    <div>
+      <h1>Catégories de biens</h1>
+      <p class="text-muted">Gestion des catégories</p>
+    </div>
+    <button class="btn btn-primary" (click)="openAddDialog()">
+      <mat-icon>add</mat-icon> Nouvelle catégorie
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Chargement des catégories...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !loading" class="card-flat error-banner">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Content -->
+  <ng-container *ngIf="!loading && !error">
+    <!-- Empty State -->
+    <div *ngIf="categories.length === 0" class="empty-state">
+      <mat-icon>category</mat-icon>
+      <h3>Aucune catégorie</h3>
+      <p>Commencez par créer votre première catégorie.</p>
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="categories.length > 0" class="table-wrapper card-flat">
+      <div class="categories-table">
+        <div class="categories-table__header">
+          <span>Nom</span>
+          <span>Description</span>
+          <span class="text-center">Annonces</span>
+          <span class="text-right">Actions</span>
+        </div>
+        <div *ngFor="let cat of categories" class="categories-table__row">
+          <span class="cat-name">
+            <mat-icon *ngIf="cat.icon">{{ cat.icon }}</mat-icon>
+            <mat-icon *ngIf="!cat.icon">label</mat-icon>
+            {{ cat.nom }}
+          </span>
+          <span class="text-muted text-sm">{{ cat.description || '-' }}</span>
+          <span class="text-center">
+            <span class="badge badge-primary">{{ cat.nombreAnnonces ?? 0 }}</span>
+          </span>
+          <span class="actions-cell text-right">
+            <button class="btn btn-ghost btn-icon btn-sm" (click)="openEditDialog(cat)" title="Modifier">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button class="btn btn-ghost btn-icon btn-sm" (click)="deleteCategory(cat)" title="Supprimer">
+              <mat-icon color="warn">delete_outline</mat-icon>
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,88 @@
+<app-navbar></app-navbar>
+
+<div class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p class="text-muted">Vue d'ensemble de la plateforme ImmoTeranga</p>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Chargement des statistiques...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="card-flat error-banner">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Dashboard Content -->
+  <ng-container *ngIf="!loading && !error">
+    <!-- Primary Stat Cards -->
+    <div class="stat-cards grid grid-4">
+      <a *ngFor="let stat of primaryStats" [routerLink]="stat.link" class="stat-card card-elevated">
+        <div class="stat-card__icon" [style.backgroundColor]="stat.bgColor">
+          <mat-icon [style.color]="stat.color">{{ stat.icon }}</mat-icon>
+        </div>
+        <div class="stat-card__content">
+          <span class="stat-card__value">{{ stat.value }}</span>
+          <span class="stat-card__label">{{ stat.label }}</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Secondary Stats -->
+    <div class="section-secondary">
+      <h3>Utilisateurs par rôle</h3>
+      <div class="secondary-cards">
+        <a *ngFor="let stat of secondaryStats" [routerLink]="stat.link" class="secondary-card card-flat">
+          <mat-icon>{{ stat.icon }}</mat-icon>
+          <div>
+            <span class="secondary-card__value">{{ stat.value }}</span>
+            <span class="secondary-card__label">{{ stat.label }}</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Recent Announcements Table -->
+    <div class="section-recent" *ngIf="dashboard.annoncesRecentes?.length">
+      <div class="d-flex justify-between align-center mb-2">
+        <h3>Annonces récentes</h3>
+        <a routerLink="/admin/moderation" class="btn btn-ghost btn-sm">
+          Voir tout <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+      <div class="card-flat">
+        <div class="recent-table">
+          <div class="recent-table__header">
+            <span>Titre</span>
+            <span>Ville</span>
+            <span>Prix</span>
+            <span>Statut</span>
+          </div>
+          <div *ngFor="let annonce of dashboard.annoncesRecentes" class="recent-table__row">
+            <span class="recent-table__title">{{ annonce.titre }}</span>
+            <span class="text-muted">{{ annonce.ville }}</span>
+            <span class="price">{{ annonce.prix | number:'fr-FR' }} FCFA</span>
+            <span>
+              <span class="badge"
+                [class.badge-warning]="annonce.statutValidation === 'EN_ATTENTE'"
+                [class.badge-success]="annonce.statutValidation === 'VALIDEE'"
+                [class.badge-danger]="annonce.statutValidation === 'REJETEE'">
+                {{ annonce.statutValidation === 'EN_ATTENTE' ? 'En attente' : annonce.statutValidation === 'VALIDEE' ? 'Validée' : 'Rejetée' }}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<app-footer></app-footer>
