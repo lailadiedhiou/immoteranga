@@ -1,0 +1,193 @@
+<app-navbar></app-navbar>
+
+<main class="home">
+  <!-- ═══════════════ HERO SECTION ═══════════════ -->
+  <section class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <h1 class="hero__title">Trouvez votre bien immobilier au Sénégal</h1>
+      <p class="hero__subtitle">
+        La plateforme de référence pour l'achat, la location et la vente de biens immobiliers.
+        Découvrez des milliers d'annonces vérifiées à Dakar et dans tout le pays.
+      </p>
+
+      <!-- Search bar -->
+      <div class="hero__search">
+        <div class="hero__search-box">
+          <mat-icon class="hero__search-icon">location_on</mat-icon>
+          <input
+            type="text"
+            class="hero__search-input"
+            placeholder="Rechercher par ville (ex: Dakar, Thiès, Saint-Louis...)"
+            [(ngModel)]="searchVille"
+            (keyup.enter)="onSearch()"
+          />
+          <button class="btn btn-primary hero__search-btn" (click)="onSearch()">
+            <mat-icon>search</mat-icon>
+            <span>Rechercher</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-number">1000+</span>
+          <span class="hero__stat-label">Annonces</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">500+</span>
+          <span class="hero__stat-label">Propriétaires</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-number">7+</span>
+          <span class="hero__stat-label">Régions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ COMMENT ÇA MARCHE ═══════════════ -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title">Comment ça marche ?</h2>
+        <p class="section__subtitle">Trouvez le bien de vos rêves en 3 étapes simples</p>
+      </div>
+
+      <div class="steps">
+        <div class="step" *ngFor="let step of steps">
+          <div class="step__number">{{ step.number }}</div>
+          <div class="step__icon-wrapper">
+            <mat-icon class="step__icon">{{ step.icon }}</mat-icon>
+          </div>
+          <h3 class="step__title">{{ step.title }}</h3>
+          <p class="step__description">{{ step.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TYPES DE BIENS ═══════════════ -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title">Types de biens</h2>
+        <p class="section__subtitle">Explorez les différentes catégories immobilières disponibles</p>
+      </div>
+
+      <div class="types-grid">
+        <a
+          *ngFor="let pt of propertyTypes"
+          class="type-card"
+          (click)="onSearchType(pt.type)"
+        >
+          <div class="type-card__icon-wrapper">
+            <mat-icon class="type-card__icon">{{ pt.icon }}</mat-icon>
+          </div>
+          <h3 class="type-card__title">{{ pt.label }}</h3>
+          <p class="type-card__description">{{ pt.description }}</p>
+          <span class="type-card__arrow">
+            <mat-icon>arrow_forward</mat-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DERNIÈRES ANNONCES ═══════════════ -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title">Dernières annonces</h2>
+        <p class="section__subtitle">Découvrez les biens récemment publiés et validés</p>
+      </div>
+
+      <!-- Loading skeleton -->
+      <div class="properties-grid" *ngIf="loadingProperties">
+        <div class="skeleton-card" *ngFor="let _ of [1,2,3,4,5,6]">
+          <div class="skeleton-card__image skeleton-animate"></div>
+          <div class="skeleton-card__content">
+            <div class="skeleton-card__line skeleton-animate" style="width:60%"></div>
+            <div class="skeleton-card__line skeleton-animate" style="width:80%"></div>
+            <div class="skeleton-card__line skeleton-animate" style="width:40%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Properties -->
+      <div class="properties-grid" *ngIf="!loadingProperties && latestProperties.length > 0">
+        <app-property-card
+          *ngFor="let property of latestProperties"
+          [property]="property"
+          [showActions]="true"
+          [isFavorited]="false"
+          (toggleFavorite)="onToggleFavorite($event)"
+        ></app-property-card>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" *ngIf="!loadingProperties && latestProperties.length === 0">
+        <mat-icon class="empty-state__icon">search_off</mat-icon>
+        <p class="empty-state__text">Aucune annonce disponible pour le moment.</p>
+      </div>
+
+      <!-- See all -->
+      <div class="section__cta" *ngIf="!loadingProperties && latestProperties.length > 0">
+        <a routerLink="/search" class="btn btn-outline">
+          <mat-icon>explore</mat-icon>
+          Voir toutes les annonces
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CALL TO ACTION ═══════════════ -->
+  <section class="cta-section">
+    <div class="cta-section__overlay"></div>
+    <div class="cta-section__content">
+      <mat-icon class="cta-section__icon">post_add</mat-icon>
+      <h2 class="cta-section__title" *ngIf="canPublish">
+        Publiez votre bien immobilier
+      </h2>
+      <h2 class="cta-section__title" *ngIf="showAuthCta">
+        Vous êtes propriétaire ou agence ?
+      </h2>
+      <p class="cta-section__description" *ngIf="canPublish">
+        Créez des annonces et touchez des milliers de personnes à la recherche d'un bien au Sénégal.
+      </p>
+      <p class="cta-section__description" *ngIf="showAuthCta">
+        Inscrivez-vous gratuitement et commencez à publier vos annonces immobilières en quelques clics.
+      </p>
+      <div class="cta-section__actions">
+        <a
+          *ngIf="canPublish"
+          routerLink="/create-announcement"
+          class="btn btn-secondary btn-lg"
+        >
+          <mat-icon>add_circle</mat-icon>
+          Publier une annonce
+        </a>
+        <a
+          *ngIf="showAuthCta"
+          routerLink="/auth/register"
+          class="btn btn-secondary btn-lg"
+        >
+          <mat-icon>person_add</mat-icon>
+          Créer un compte
+        </a>
+        <a
+          *ngIf="showAuthCta"
+          routerLink="/auth/login"
+          class="btn btn-outline-white btn-lg"
+        >
+          Se connecter
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

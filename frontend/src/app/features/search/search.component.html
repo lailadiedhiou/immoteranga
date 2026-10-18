@@ -1,0 +1,108 @@
+<app-navbar></app-navbar>
+
+<main class="search-page">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="search-page__header">
+      <h1 class="search-page__title">Rechercher un bien</h1>
+      <p class="search-page__subtitle">
+        Parcourez les annonces immobilières validées au Sénégal
+      </p>
+    </div>
+
+    <!-- Filters -->
+    <app-search-filters
+      class="search-page__filters"
+      (search)="onSearch($event)"
+    ></app-search-filters>
+
+    <!-- Results header -->
+    <div class="search-page__results-header">
+      <div class="search-page__results-info">
+        <span class="search-page__results-count" *ngIf="resultText">
+          <mat-icon>list_alt</mat-icon>
+          {{ resultText }}
+        </span>
+        <span *ngIf="currentFilters?.ville" class="search-page__results-location">
+          à {{ currentFilters.ville }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Loading state: skeleton cards -->
+    <div class="search-page__grid" *ngIf="loading">
+      <div class="skeleton-card" *ngFor="let _ of skeletonItems">
+        <div class="skeleton-card__image skeleton-animate"></div>
+        <div class="skeleton-card__content">
+          <div class="skeleton-card__line skeleton-animate" style="width: 50%"></div>
+          <div class="skeleton-card__line skeleton-animate" style="width: 80%"></div>
+          <div class="skeleton-card__line skeleton-animate" style="width: 35%"></div>
+          <div class="skeleton-card__details">
+            <div class="skeleton-card__chip skeleton-animate"></div>
+            <div class="skeleton-card__chip skeleton-animate"></div>
+            <div class="skeleton-card__chip skeleton-animate"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results grid -->
+    <div
+      class="search-page__grid"
+      *ngIf="!loading && properties.length > 0"
+    >
+      <app-property-card
+        *ngFor="let property of properties"
+        [property]="property"
+        [showActions]="isLoggedIn"
+        [isFavorited]="favoritedIds.has(property.id)"
+        (toggleFavorite)="onToggleFavorite($event)"
+      ></app-property-card>
+    </div>
+
+    <!-- Empty state -->
+    <div class="search-page__empty" *ngIf="!loading && properties.length === 0">
+      <div class="empty-state">
+        <mat-icon class="empty-state__icon">search_off</mat-icon>
+        <h3 class="empty-state__title">Aucun résultat trouvé</h3>
+        <p class="empty-state__text">
+          Essayez de modifier vos critères de recherche ou de réinitialiser les filtres.
+        </p>
+        <button class="btn btn-outline-secondary mt-2" (click)="onSearch({ typeBien: '', typeOperation: '', ville: '', prixMin: null, prixMax: null, superficieMin: null, superficieMax: null, nombrePieces: null, tri: 'dateDesc' })">
+          <mat-icon>restart_alt</mat-icon>
+          Réinitialiser les filtres
+        </button>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div
+      class="search-page__pagination"
+      *ngIf="!loading && totalPages > 1"
+    >
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        [disabled]="currentPage === 0"
+        (click)="onPageChange(currentPage - 1)"
+      >
+        <mat-icon>chevron_left</mat-icon>
+        Précédent
+      </button>
+
+      <div class="search-page__page-indicator">
+        Page {{ currentPage + 1 }} sur {{ totalPages }}
+      </div>
+
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        [disabled]="currentPage >= totalPages - 1"
+        (click)="onPageChange(currentPage + 1)"
+      >
+        Suivant
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>
