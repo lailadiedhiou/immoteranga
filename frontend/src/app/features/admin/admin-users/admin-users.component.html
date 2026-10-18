@@ -1,0 +1,119 @@
+<app-navbar></app-navbar>
+
+<div class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Gestion des utilisateurs</h1>
+      <p class="text-muted">{{ filteredUsers.length }} utilisateur(s) trouvé(s)</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar card-flat">
+    <div class="search-input">
+      <mat-icon>search</mat-icon>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Rechercher par nom ou email..."
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearch()"
+      />
+    </div>
+    <div class="filter-group">
+      <select class="form-control form-select" [(ngModel)]="selectedRole" (ngModelChange)="onRoleChange()">
+        <option *ngFor="let role of roles" [value]="role">
+          {{ role === 'Tous' ? 'Tous les rôles' : getRoleLabel(role) }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Chargement des utilisateurs...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !loading" class="card-flat error-banner">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Table -->
+  <ng-container *ngIf="!loading && !error">
+    <!-- Empty State -->
+    <div *ngIf="filteredUsers.length === 0" class="empty-state">
+      <mat-icon>group_off</mat-icon>
+      <h3>Aucun utilisateur trouvé</h3>
+      <p>Essayez de modifier vos filtres de recherche.</p>
+    </div>
+
+    <!-- Users Table -->
+    <div *ngIf="filteredUsers.length > 0" class="table-wrapper card-flat">
+      <div class="users-table">
+        <div class="users-table__header">
+          <span>Nom</span>
+          <span>Email</span>
+          <span class="hide-mobile">Téléphone</span>
+          <span>Rôle</span>
+          <span>Statut</span>
+          <span class="hide-mobile">Inscription</span>
+          <span>Actions</span>
+        </div>
+        <div *ngFor="let user of pagedUsers" class="users-table__row">
+          <span class="user-name">
+            <span class="user-avatar">
+              {{ user.prenom?.charAt(0) || '' }}{{ user.nom?.charAt(0) || '' }}
+            </span>
+            {{ user.prenom }} {{ user.nom }}
+          </span>
+          <span class="text-muted">{{ user.email }}</span>
+          <span class="text-muted hide-mobile">{{ user.telephone || '-' }}</span>
+          <span>
+            <span [class]="getRoleBadgeClass(user.role)">
+              {{ getRoleLabel(user.role) }}
+            </span>
+          </span>
+          <span>
+            <button class="status-toggle" [class.active]="user.actif" (click)="toggleActive(user)" title="Toggle actif">
+              <span class="status-dot" [class.active]="user.actif" [class.inactive]="!user.actif"></span>
+              {{ user.actif ? 'Actif' : 'Inactif' }}
+            </button>
+          </span>
+          <span class="text-muted text-sm hide-mobile">{{ formatDate(user.dateInscription) }}</span>
+          <span class="actions-cell">
+            <button class="btn btn-ghost btn-icon btn-sm" (click)="toggleActive(user)" [title]="user.actif ? 'Désactiver' : 'Activer'">
+              <mat-icon>{{ user.actif ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+            </button>
+            <button class="btn btn-ghost btn-icon btn-sm" (click)="deleteUser(user)" title="Supprimer">
+              <mat-icon color="warn">delete_outline</mat-icon>
+            </button>
+          </span>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div *ngIf="totalPages > 1" class="pagination">
+        <button class="btn btn-ghost btn-sm" [disabled]="page === 0" (click)="onPageChange(page - 1)">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <button
+          *ngFor="let p of paginationRange"
+          class="btn btn-ghost btn-sm pagination__page"
+          [class.active]="p === page"
+          (click)="onPageChange(p)"
+        >
+          {{ p + 1 }}
+        </button>
+        <button class="btn btn-ghost btn-sm" [disabled]="page >= totalPages - 1" (click)="onPageChange(page + 1)">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<app-footer></app-footer>

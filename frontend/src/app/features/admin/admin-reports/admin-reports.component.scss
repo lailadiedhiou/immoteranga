@@ -1,0 +1,142 @@
+.page-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+  color: var(--color-text-muted);
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(234, 67, 53, 0.08);
+  border: 1px solid rgba(234, 67, 53, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--color-danger);
+  font-size: 0.9375rem;
+}
+
+// Filters
+.filters-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  min-width: 200px;
+}
+
+.filter-count {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0.25rem;
+}
+
+// Table
+.table-wrapper {
+  padding: 0;
+  overflow: hidden;
+}
+
+.reports-table {
+  overflow-x: auto;
+
+  &__header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr 0.8fr 0.8fr 0.8fr;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--color-border-light);
+    background: var(--color-background);
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr 0.8fr 0.8fr 0.8fr;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9375rem;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border-light);
+    transition: background var(--transition-fast);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: rgba(26, 115, 232, 0.02);
+    }
+  }
+}
+
+.report-annonce-link {
+  color: var(--color-primary);
+  font-weight: 500;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.report-desc {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions-cell {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1024px) {
+  .reports-table__header,
+  .reports-table__row {
+    grid-template-columns: 1.5fr 1fr 0.8fr 0.8fr 0.8fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .reports-table__header,
+  .reports-table__row {
+    grid-template-columns: 1.5fr 1fr 0.8fr 0.8fr;
+  }
+
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-count {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,116 @@
+<app-navbar></app-navbar>
+
+<div class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Modération des annonces</h1>
+      <p class="text-muted">Annonces en attente de validation</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Chargement des annonces en attente...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !loading" class="card-flat error-banner">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Content -->
+  <ng-container *ngIf="!loading && !error">
+    <!-- Empty State -->
+    <div *ngIf="annonces.length === 0" class="empty-state">
+      <mat-icon>check_circle_outline</mat-icon>
+      <h3>Aucune annonce en attente</h3>
+      <p>Toutes les annonces ont été traitées. Revenez plus tard.</p>
+    </div>
+
+    <!-- Pending Cards -->
+    <div class="moderation-list" *ngIf="annonces.length > 0">
+      <div *ngFor="let annonce of annonces" class="moderation-card card-flat">
+        <!-- Thumbnail -->
+        <div class="moderation-card__image">
+          <img *ngIf="getThumbnail(annonce); else placeholder" [src]="getThumbnail(annonce)" [alt]="annonce.titre" />
+          <ng-template #placeholder>
+            <div class="image-placeholder">
+              <mat-icon>apartment</mat-icon>
+            </div>
+          </ng-template>
+          <span class="badge badge-warning image-badge">En attente</span>
+        </div>
+
+        <!-- Info -->
+        <div class="moderation-card__body">
+          <div class="moderation-card__top">
+            <h4>{{ annonce.titre }}</h4>
+            <div class="moderation-card__meta">
+              <span class="badge badge-primary">{{ getTypeBienLabel(annonce.typeBien) }}</span>
+              <span class="badge badge-secondary">{{ getOperationLabel(annonce.typeOperation) }}</span>
+            </div>
+          </div>
+
+          <div class="moderation-card__details">
+            <div class="detail-item">
+              <mat-icon>payments</mat-icon>
+              <span class="price">{{ formatPrice(annonce.prix) }}</span>
+            </div>
+            <div class="detail-item" *ngIf="annonce.surface">
+              <mat-icon>square_foot</mat-icon>
+              <span>{{ annonce.surface }} m²</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ annonce.ville }}{{ annonce.quartier ? ', ' + annonce.quartier : '' }}</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon>person</mat-icon>
+              <span>{{ annonce.proprietaireNom || 'Propriétaire #' + annonce.proprietaireId }}</span>
+            </div>
+            <div class="detail-item">
+              <mat-icon>calendar_today</mat-icon>
+              <span>{{ formatDate(annonce.dateCreation) }}</span>
+            </div>
+          </div>
+
+          <p class="moderation-card__desc">{{ annonce.description }}</p>
+
+          <!-- Reject Reason (inline) -->
+          <div *ngIf="rejectingId === annonce.id" class="reject-section">
+            <textarea
+              class="form-control form-textarea"
+              placeholder="Raison du rejet (optionnel)..."
+              [(ngModel)]="rejectReason"
+              rows="2"
+            ></textarea>
+            <div class="reject-section__actions">
+              <button class="btn btn-outline-secondary btn-sm" (click)="cancelReject()">Annuler</button>
+              <button class="btn btn-danger btn-sm" (click)="confirmReject()" [disabled]="!rejectReason.trim()">
+                <mat-icon>block</mat-icon> Confirmer le rejet
+              </button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div *ngIf="rejectingId !== annonce.id" class="moderation-card__actions">
+            <button class="btn btn-success btn-sm" (click)="validateProperty(annonce)">
+              <mat-icon>check_circle</mat-icon> Valider
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="openRejectDialog(annonce)">
+              <mat-icon>block</mat-icon> Rejeter
+            </button>
+            <a [routerLink]="['/property', annonce.id]" class="btn btn-outline btn-sm">
+              <mat-icon>visibility</mat-icon> Voir
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<app-footer></app-footer>

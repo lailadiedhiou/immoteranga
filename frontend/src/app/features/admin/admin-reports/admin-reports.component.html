@@ -1,0 +1,92 @@
+<app-navbar></app-navbar>
+
+<div class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Signalements</h1>
+      <p class="text-muted">Gestion des signalements des utilisateurs</p>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="filters-bar card-flat">
+    <div class="filter-group">
+      <label class="form-label">Statut</label>
+      <select class="form-control form-select" [(ngModel)]="selectedStatut" (ngModelChange)="onStatutChange()">
+        <option *ngFor="let f of statutFilters" [value]="f.value">{{ f.label }}</option>
+      </select>
+    </div>
+    <div class="filter-count">
+      <span class="text-muted">{{ filteredReports.length }} signalement(s)</span>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Chargement des signalements...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !loading" class="card-flat error-banner">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <!-- Content -->
+  <ng-container *ngIf="!loading && !error">
+    <!-- Empty State -->
+    <div *ngIf="filteredReports.length === 0" class="empty-state">
+      <mat-icon>check_circle_outline</mat-icon>
+      <h3>Aucun signalement</h3>
+      <p *ngIf="selectedStatut !== 'Tous'">Aucun signalement avec le statut sélectionné.</p>
+      <p *ngIf="selectedStatut === 'Tous'">Aucun signalement pour le moment.</p>
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="filteredReports.length > 0" class="table-wrapper card-flat">
+      <div class="reports-table">
+        <div class="reports-table__header">
+          <span>Annonce</span>
+          <span class="hide-mobile">Utilisateur</span>
+          <span>Motif</span>
+          <span class="hide-mobile">Description</span>
+          <span class="hide-mobile">Date</span>
+          <span>Statut</span>
+          <span>Actions</span>
+        </div>
+        <div *ngFor="let report of filteredReports" class="reports-table__row">
+          <span>
+            <a *ngIf="report.annonce?.id" [routerLink]="['/property', report.annonce.id]" class="report-annonce-link">
+              #{{ report.annonceId }}
+              <span *ngIf="report.annonce?.titre">- {{ report.annonce.titre }}</span>
+            </a>
+            <span *ngIf="!report.annonce?.id">Annonce #{{ report.annonceId }}</span>
+          </span>
+          <span class="text-muted hide-mobile">Utilisateur #{{ report.signalantId }}</span>
+          <span class="badge badge-secondary">{{ getMotifLabel(report.motif) }}</span>
+          <span class="text-muted text-sm hide-mobile report-desc">{{ report.description }}</span>
+          <span class="text-muted text-sm hide-mobile">{{ formatDate(report.dateCreation) }}</span>
+          <span>
+            <span [class]="getStatutBadgeClass(report.statut)">
+              {{ getStatutLabel(report.statut) }}
+            </span>
+          </span>
+          <span class="actions-cell">
+            <button
+              *ngIf="report.statut === 'EN_ATTENTE'"
+              class="btn btn-primary btn-sm"
+              (click)="treatReport(report)"
+            >
+              <mat-icon>done</mat-icon> Traiter
+            </button>
+            <span *ngIf="report.statut !== 'EN_ATTENTE'" class="text-muted text-sm">-</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<app-footer></app-footer>
