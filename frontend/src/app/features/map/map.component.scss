@@ -1,0 +1,275 @@
+:host {
+  display: block;
+}
+
+.map-page {
+  position: relative;
+
+  // ===== Map Wrapper =====
+  &__map-wrapper {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+    overflow: hidden;
+  }
+
+  // ===== Map =====
+  &__map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+
+    // Override leaflet styles within this context
+    ::ng-deep .leaflet-container {
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-family);
+    }
+  }
+
+  // ===== Filters Toggle Button =====
+  &__toggle-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-fast);
+
+    mat-icon {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+      color: var(--color-text);
+    }
+
+    &:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+
+      mat-icon {
+        color: #ffffff;
+      }
+    }
+  }
+
+  // ===== Filters Panel =====
+  &__filters-panel {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    width: 420px;
+    max-height: calc(100% - 2rem);
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border-light);
+    padding: 0;
+    overflow: hidden;
+    transform: translateX(-120%);
+    opacity: 0;
+    transition: transform var(--transition-normal), opacity var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+
+    &--visible {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  &__filters-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border-light);
+    flex-shrink: 0;
+  }
+
+  &__filters-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+
+    &::after {
+      display: none;
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      color: var(--color-primary);
+    }
+  }
+
+  &__filters-close {
+    margin: 0;
+  }
+
+  // Filters panel body (search-filters is inside)
+  &__filters-panel ::ng-deep {
+    .search-filters {
+      border: none;
+      border-radius: 0;
+      padding: 1rem 1.25rem 0.75rem;
+      max-height: none;
+      overflow-y: auto;
+
+      &__actions {
+        border-top: none;
+        margin-top: 0;
+        padding-top: 0;
+      }
+    }
+  }
+
+  &__filters-results {
+    padding: 0.75rem 1.25rem 1rem;
+    border-top: 1px solid var(--color-border-light);
+    flex-shrink: 0;
+  }
+
+  &__result-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+      color: var(--color-primary);
+    }
+  }
+
+  // ===== Loading Overlay =====
+  &__loading {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--color-surface);
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--color-border-light);
+  }
+
+  &__loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &__loading-text {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+  }
+
+  // ===== Attribution =====
+  &__attribution {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.75rem;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    background: rgba(255, 255, 255, 0.7);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    backdrop-filter: blur(4px);
+
+    mat-icon {
+      font-size: 12px;
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
+
+// ===== Spinner Animation =====
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ===== Responsive =====
+@media (max-width: 768px) {
+  .map-page {
+    &__filters-panel {
+      width: calc(100% - 2rem);
+      max-width: 420px;
+      max-height: 60vh;
+      top: auto;
+      bottom: 1rem;
+      left: 1rem;
+      transform: translateY(20px);
+      opacity: 0;
+
+      &--visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    &__toggle-btn {
+      top: auto;
+      bottom: 1rem;
+      right: 1rem;
+    }
+
+    &__loading {
+      bottom: 5rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .map-page {
+    &__filters-panel {
+      width: calc(100% - 1rem);
+      left: 0.5rem;
+      bottom: 0.5rem;
+      max-height: 70vh;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    &__toggle-btn {
+      bottom: 0.5rem;
+      right: 0.5rem;
+    }
+  }
+}

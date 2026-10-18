@@ -1,0 +1,65 @@
+<app-navbar></app-navbar>
+
+<main class="map-page">
+  <!-- Map Container -->
+  <div class="map-page__map-wrapper">
+    <div
+      class="map-page__map"
+      #mapContainer
+    ></div>
+
+    <!-- Floating filters toggle button -->
+    <button
+      class="map-page__toggle-btn"
+      (click)="toggleFilters()"
+      [attr.aria-label]="showFilters ? 'Masquer les filtres' : 'Afficher les filtres'"
+    >
+      <mat-icon>{{ showFilters ? 'filter_list_off' : 'filter_list' }}</mat-icon>
+    </button>
+
+    <!-- Floating filters panel -->
+    <div
+      class="map-page__filters-panel"
+      [class.map-page__filters-panel--visible]="showFilters"
+    >
+      <div class="map-page__filters-header">
+        <h3 class="map-page__filters-title">
+          <mat-icon>tune</mat-icon>
+          Filtrer
+        </h3>
+        <button
+          class="btn btn-ghost btn-icon btn-sm map-page__filters-close"
+          (click)="toggleFilters()"
+          matTooltip="Fermer"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <app-search-filters
+        (search)="onSearch($event)"
+      ></app-search-filters>
+
+      <div class="map-page__filters-results">
+        <span class="map-page__result-count">
+          <mat-icon>place</mat-icon>
+          {{ resultCountText }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="map-page__loading" *ngIf="loading">
+      <div class="map-page__loading-spinner"></div>
+      <span class="map-page__loading-text">Chargement des biens...</span>
+    </div>
+
+    <!-- Attribution / watermark -->
+    <div class="map-page__attribution">
+      <mat-icon>info_outline</mat-icon>
+      <span>Données © contributeurs OpenStreetMap</span>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>
