@@ -1,0 +1,83 @@
+<app-navbar></app-navbar>
+
+<div class="container page-wrapper">
+  <div class="page-header">
+    <h1>Signalements</h1>
+    <p class="text-muted">Signalez une annonce ou consultez vos signalements</p>
+  </div>
+
+  <div class="reports-layout">
+    <!-- Report Form -->
+    <div class="card-flat report-form-section">
+      <h3 class="section-form__title">
+        <mat-icon>flag</mat-icon> Nouveau signalement
+      </h3>
+      <form [formGroup]="reportForm" (ngSubmit)="submitReport()">
+        <div class="form-group">
+          <label class="form-label">Annonce *</label>
+          <select class="form-control form-select" formControlName="annonceId">
+            <option value="">-- Sélectionnez une annonce --</option>
+            <option *ngFor="let prop of properties" [value]="prop.id">
+              #{{ prop.id }} - {{ prop.titre }} ({{ prop.ville }})
+            </option>
+          </select>
+          <span *ngIf="reportForm.get('annonceId')?.hasError('required') && reportForm.get('annonceId')?.touched" class="form-error">Sélectionnez une annonce.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Motif *</label>
+          <select class="form-control form-select" formControlName="motif">
+            <option value="">-- Sélectionnez un motif --</option>
+            <option *ngFor="let m of motifOptions" [value]="m.value">{{ m.label }}</option>
+          </select>
+          <span *ngIf="reportForm.get('motif')?.hasError('required') && reportForm.get('motif')?.touched" class="form-error">Sélectionnez un motif.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description *</label>
+          <textarea class="form-control form-textarea" formControlName="description" placeholder="Décrivez le problème en détail..." rows="4"></textarea>
+          <span *ngIf="reportForm.get('description')?.hasError('required') && reportForm.get('description')?.touched" class="form-error">La description est requise.</span>
+          <span *ngIf="reportForm.get('description')?.hasError('minlength') && reportForm.get('description')?.touched" class="form-error">Minimum 10 caractères.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="submitting">
+          <mat-icon *ngIf="!submitting">send</mat-icon>
+          <mat-icon *ngIf="submitting" class="spin">sync</mat-icon>
+          <span *ngIf="!submitting">Envoyer le signalement</span>
+          <span *ngIf="submitting">Envoi en cours...</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Past Reports -->
+    <div class="card-flat reports-history">
+      <h3 class="section-form__title">
+        <mat-icon>history</mat-icon> Mes signalements
+      </h3>
+
+      <div *ngIf="reports.length === 0" class="empty-state-small">
+        <mat-icon>folder_open</mat-icon>
+        <p>Vous n'avez pas encore de signalement.</p>
+      </div>
+
+      <div *ngIf="reports.length > 0" class="history-list">
+        <div *ngFor="let report of reports" class="history-item">
+          <div class="history-item__header">
+            <div class="history-item__info">
+              <a [routerLink]="['/property', report.annonceId]" class="history-item__annonce">
+                Annonce #{{ report.annonceId }}
+              </a>
+              <span class="text-muted text-sm">{{ formatDate(report.dateCreation) }}</span>
+            </div>
+            <span [class]="getStatutBadgeClass(report.statut)">
+              {{ getStatutLabel(report.statut) }}
+            </span>
+          </div>
+          <div class="history-item__body">
+            <span class="badge badge-secondary">{{ getMotifLabel(report.motif) }}</span>
+            <p class="text-sm text-muted mt-1">{{ report.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

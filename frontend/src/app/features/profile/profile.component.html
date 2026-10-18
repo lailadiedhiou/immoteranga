@@ -1,0 +1,141 @@
+<app-navbar></app-navbar>
+
+<div class="container page-wrapper">
+  <div class="page-header">
+    <h1>Mon profil</h1>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Chargement du profil...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error && !loading" class="card-flat error-banner">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <ng-container *ngIf="!loading && !error && user">
+    <div class="profile-layout">
+      <!-- Sidebar Info Card -->
+      <div class="profile-sidebar card-elevated">
+        <div class="profile-sidebar__avatar">
+          {{ user.prenom?.charAt(0) || '' }}{{ user.nom?.charAt(0) || '' }}
+        </div>
+        <h3>{{ user.prenom }} {{ user.nom }}</h3>
+        <span class="badge badge-primary">{{ roleLabel }}</span>
+        <div class="profile-sidebar__info">
+          <div class="info-row">
+            <mat-icon>email</mat-icon>
+            <span>{{ user.email }}</span>
+          </div>
+          <div class="info-row" *ngIf="user.telephone">
+            <mat-icon>phone</mat-icon>
+            <span>{{ user.telephone }}</span>
+          </div>
+          <div class="info-row" *ngIf="user.adresse">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ user.adresse }}</span>
+          </div>
+          <div class="info-row" *ngIf="isAgence && userNomAgence">
+            <mat-icon>business</mat-icon>
+            <span>{{ userNomAgence }}</span>
+          </div>
+          <div class="info-row">
+            <mat-icon>calendar_today</mat-icon>
+            <span>Inscrit le {{ formatDate(user.dateInscription) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forms -->
+      <div class="profile-content">
+        <!-- Edit Profile Form -->
+        <div class="card-flat section-form">
+          <h3 class="section-form__title">
+            <mat-icon>edit</mat-icon> Modifier mes informations
+          </h3>
+          <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Prénom *</label>
+                <input class="form-control" formControlName="prenom" placeholder="Votre prénom" />
+                <span *ngIf="profileForm.get('prenom')?.hasError('required') && profileForm.get('prenom')?.touched" class="form-error">Le prénom est requis.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nom *</label>
+                <input class="form-control" formControlName="nom" placeholder="Votre nom" />
+                <span *ngIf="profileForm.get('nom')?.hasError('required') && profileForm.get('nom')?.touched" class="form-error">Le nom est requis.</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email *</label>
+              <input class="form-control" type="email" formControlName="email" placeholder="votre@email.com" />
+              <span *ngIf="profileForm.get('email')?.hasError('required') && profileForm.get('email')?.touched" class="form-error">L'email est requis.</span>
+              <span *ngIf="profileForm.get('email')?.hasError('email') && profileForm.get('email')?.touched" class="form-error">Email invalide.</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Téléphone</label>
+                <input class="form-control" formControlName="telephone" placeholder="+221 7X XXX XX XX" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Adresse</label>
+                <input class="form-control" formControlName="adresse" placeholder="Votre adresse" />
+              </div>
+            </div>
+            <div class="form-group" *ngIf="isAgence">
+              <label class="form-label">Nom de l'agence</label>
+              <input class="form-control" formControlName="nomAgence" placeholder="Nom de votre agence" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="saving">
+                <mat-icon *ngIf="saving">sync</mat-icon>
+                <span *ngIf="!saving">Enregistrer</span>
+                <span *ngIf="saving">Enregistrement...</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card-flat section-form">
+          <h3 class="section-form__title">
+            <mat-icon>lock</mat-icon> Changer le mot de passe
+          </h3>
+          <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+            <div class="form-group">
+              <label class="form-label">Mot de passe actuel *</label>
+              <input class="form-control" type="password" formControlName="ancienMotDePasse" placeholder="Mot de passe actuel" />
+              <span *ngIf="passwordForm.get('ancienMotDePasse')?.hasError('required') && passwordForm.get('ancienMotDePasse')?.touched" class="form-error">Ce champ est requis.</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nouveau mot de passe *</label>
+                <input class="form-control" type="password" formControlName="nouveauMotDePasse" placeholder="Nouveau mot de passe" />
+                <span *ngIf="passwordForm.get('nouveauMotDePasse')?.hasError('required') && passwordForm.get('nouveauMotDePasse')?.touched" class="form-error">Ce champ est requis.</span>
+                <span *ngIf="passwordForm.get('nouveauMotDePasse')?.hasError('minlength') && passwordForm.get('nouveauMotDePasse')?.touched" class="form-error">Minimum 6 caractères.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirmer le mot de passe *</label>
+                <input class="form-control" type="password" formControlName="confirmMotDePasse" placeholder="Confirmez" />
+                <span *ngIf="passwordForm.get('confirmMotDePasse')?.hasError('required') && passwordForm.get('confirmMotDePasse')?.touched" class="form-error">Ce champ est requis.</span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-secondary" [disabled]="changingPassword">
+                <mat-icon *ngIf="changingPassword">sync</mat-icon>
+                <span *ngIf="!changingPassword">Changer le mot de passe</span>
+                <span *ngIf="changingPassword">Modification...</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<app-footer></app-footer>

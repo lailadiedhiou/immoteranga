@@ -1,0 +1,54 @@
+<app-navbar></app-navbar>
+
+<main class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="favorites__header">
+    <div class="favorites__header-info">
+      <h1 class="favorites__title">Mes favoris</h1>
+      <p class="favorites__subtitle" *ngIf="!loading && favorites.length > 0">
+        {{ favorites.length }} {{ favorites.length > 1 ? 'biens enregistrés' : 'bien enregistré' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Loading Skeleton -->
+  <div *ngIf="loading" class="favorites__grid">
+    <div *ngFor="let s of skeletonItems" class="favorites__skeleton card">
+      <div class="favorites__skeleton-image"></div>
+      <div class="favorites__skeleton-body">
+        <div class="favorites__skeleton-line favorites__skeleton-line--price"></div>
+        <div class="favorites__skeleton-line favorites__skeleton-line--title"></div>
+        <div class="favorites__skeleton-line favorites__skeleton-line--location"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Grid -->
+  <div *ngIf="!loading && favorites.length > 0" class="favorites__grid">
+    <div
+      *ngFor="let fav of favorites"
+      class="favorites__card-wrapper"
+      [class.favorites__card-wrapper--removing]="removingId === fav.id"
+    >
+      <app-property-card
+        [property]="fav.annonce!"
+        [isFavorited]="true"
+        (toggleFavorite)="onToggleFavorite($event)"
+      ></app-property-card>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="isEmpty" class="empty-state">
+    <mat-icon>favorite_border</mat-icon>
+    <h3>Aucun favori</h3>
+    <p>Vous n'avez pas encore ajouté de biens à vos favoris.</p>
+    <p>Parcourez les annonces et cliquez sur le cœur pour enregistrer vos coups de cœur.</p>
+    <a routerLink="/search" class="btn btn-primary mt-3">
+      <mat-icon>search</mat-icon>
+      Explorer les annonces
+    </a>
+  </div>
+</main>
+
+<app-footer></app-footer>
