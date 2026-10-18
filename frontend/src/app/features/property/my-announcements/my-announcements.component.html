@@ -1,0 +1,149 @@
+<app-navbar></app-navbar>
+
+<main class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="my-ann__header">
+    <div class="my-ann__header-info">
+      <h1 class="my-ann__title">Mes annonces</h1>
+      <p class="my-ann__subtitle">Gérez vos biens immobiliers</p>
+    </div>
+    <a routerLink="/create-announcement" class="btn btn-primary">
+      <mat-icon>add</mat-icon>
+      Nouvelle annonce
+    </a>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="my-ann__stats" *ngIf="!loading && allProperties.length > 0">
+    <div class="my-ann__stat-card card-flat">
+      <div class="my-ann__stat-icon my-ann__stat-icon--primary">
+        <mat-icon>domain</mat-icon>
+      </div>
+      <div class="my-ann__stat-info">
+        <span class="my-ann__stat-value">{{ stats.total }}</span>
+        <span class="my-ann__stat-label">Total</span>
+      </div>
+    </div>
+    <div class="my-ann__stat-card card-flat">
+      <div class="my-ann__stat-icon my-ann__stat-icon--success">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div class="my-ann__stat-info">
+        <span class="my-ann__stat-value">{{ stats.actives }}</span>
+        <span class="my-ann__stat-label">Validées</span>
+      </div>
+    </div>
+    <div class="my-ann__stat-card card-flat">
+      <div class="my-ann__stat-icon my-ann__stat-icon--warning">
+        <mat-icon>schedule</mat-icon>
+      </div>
+      <div class="my-ann__stat-info">
+        <span class="my-ann__stat-value">{{ stats.enAttente }}</span>
+        <span class="my-ann__stat-label">En attente</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="my-ann__tabs" *ngIf="!loading && allProperties.length > 0">
+    <button
+      *ngFor="let f of statutFilters"
+      class="my-ann__tab"
+      [class.my-ann__tab--active]="activeFilter === f.key"
+      (click)="setFilter(f.key)"
+    >
+      {{ f.label }}
+    </button>
+  </div>
+
+  <!-- Loading Skeleton -->
+  <div *ngIf="loading" class="my-ann__list">
+    <div *ngFor="let s of skeletonItems" class="my-ann__item card">
+      <div class="my-ann__item-thumb">
+        <div class="my-ann__skeleton-thumb"></div>
+      </div>
+      <div class="my-ann__item-body">
+        <div class="my-ann__skeleton-line my-ann__skeleton-line--title"></div>
+        <div class="my-ann__skeleton-line my-ann__skeleton-line--meta"></div>
+        <div class="my-ann__skeleton-line my-ann__skeleton-line--date"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcements List -->
+  <div *ngIf="!loading && filteredProperties.length > 0" class="my-ann__list">
+    <div *ngFor="let p of filteredProperties" class="my-ann__item card">
+      <!-- Thumbnail -->
+      <div class="my-ann__item-thumb">
+        <img *ngIf="getMainPhoto(p); else noImg" [src]="getMainPhoto(p)" [alt]="p.titre" />
+        <ng-template #noImg>
+          <div class="my-ann__item-thumb-placeholder">
+            <mat-icon>domain</mat-icon>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Body -->
+      <div class="my-ann__item-body">
+        <div class="my-ann__item-top">
+          <h3 class="my-ann__item-title">{{ p.titre }}</h3>
+          <span [class]="getStatusBadgeClass(p.statutValidation)">
+            {{ getStatusLabel(p.statutValidation) }}
+          </span>
+        </div>
+
+        <div class="my-ann__item-meta">
+          <span class="badge badge-primary">{{ getOperationLabel(p.typeOperation) }}</span>
+          <span class="badge badge-secondary">{{ getTypeBienLabel(p.typeBien) }}</span>
+          <span class="my-ann__item-price">{{ formatPrice(p.prix) }}</span>
+        </div>
+
+        <div class="my-ann__item-bottom">
+          <span class="my-ann__item-date">
+            <mat-icon>calendar_today</mat-icon>
+            {{ formatDate(p.dateCreation) }}
+          </span>
+
+          <div class="my-ann__item-actions">
+            <a
+              [routerLink]="['/edit-announcement', p.id]"
+              class="btn btn-outline btn-sm"
+            >
+              <mat-icon>edit</mat-icon>
+              Modifier
+            </a>
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="onDelete(p)"
+              [disabled]="deletingId === p.id"
+            >
+              <mat-icon *ngIf="deletingId !== p.id">delete</mat-icon>
+              <span *ngIf="deletingId !== p.id">Supprimer</span>
+              <span *ngIf="deletingId === p.id">Suppression...</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtered Empty State -->
+  <div *ngIf="!loading && allProperties.length > 0 && filteredProperties.length === 0" class="empty-state">
+    <mat-icon>filter_alt_off</mat-icon>
+    <h3>Aucun résultat pour ce filtre</h3>
+    <p>Aucune annonce ne correspond au statut sélectionné.</p>
+  </div>
+
+  <!-- Full Empty State -->
+  <div *ngIf="!loading && allProperties.length === 0" class="empty-state">
+    <mat-icon>add_business</mat-icon>
+    <h3>Aucune annonce</h3>
+    <p>Vous n'avez pas encore publié d'annonce.</p>
+    <a routerLink="/create-announcement" class="btn btn-primary mt-3">
+      <mat-icon>add</mat-icon>
+      Créer ma première annonce
+    </a>
+  </div>
+</main>
+
+<app-footer></app-footer>
