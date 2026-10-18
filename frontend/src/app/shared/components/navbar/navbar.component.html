@@ -1,0 +1,369 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="navbar__inner container">
+    <!-- Logo -->
+    <a routerLink="/" class="navbar__logo" (click)="closeMobileMenu()">
+      <mat-icon class="navbar__logo-icon">domain</mat-icon>
+      <span class="navbar__logo-text">Immo<span class="navbar__logo-accent">Teranga</span></span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <ul class="navbar__links" [class.hidden]="!isLoggedIn">
+      <li>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <mat-icon>home</mat-icon>
+          <span>Accueil</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/search" routerLinkActive="active">
+          <mat-icon>search</mat-icon>
+          <span>Recherche</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/map" routerLinkActive="active">
+          <mat-icon>map</mat-icon>
+          <span>Carte</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Public links (shown when not logged in) -->
+    <ul class="navbar__links navbar__links--public" [class.hidden]="isLoggedIn">
+      <li>
+        <a routerLink="/search" routerLinkActive="active">
+          <mat-icon>search</mat-icon>
+          <span>Recherche</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/map" routerLinkActive="active">
+          <mat-icon>map</mat-icon>
+          <span>Carte</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Role-specific links (desktop) -->
+    <ng-container *ngIf="isLoggedIn">
+      <!-- CLIENT links -->
+      <ul class="navbar__links navbar__links--role" *ngIf="isClient">
+        <li>
+          <a routerLink="/favorites" routerLinkActive="active">
+            <mat-icon>favorite_border</mat-icon>
+            <span>Mes Favoris</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/reports" routerLinkActive="active">
+            <mat-icon>report</mat-icon>
+            <span>Signalement</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- PROPRIETAIRE / AGENCE links -->
+      <ul class="navbar__links navbar__links--role" *ngIf="isProprietaireOrAgence">
+        <li>
+          <a routerLink="/my-announcements" routerLinkActive="active">
+            <mat-icon>list_alt</mat-icon>
+            <span>Mes Annonces</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/create-announcement" routerLinkActive="active">
+            <mat-icon>add_circle_outline</mat-icon>
+            <span>Publier</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/visits" routerLinkActive="active">
+            <mat-icon>event</mat-icon>
+            <span>Visites</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- ADMIN links -->
+      <ul class="navbar__links navbar__links--role" *ngIf="isAdmin">
+        <li>
+          <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <mat-icon>dashboard</mat-icon>
+            <span>Tableau de bord</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/users" routerLinkActive="active">
+            <mat-icon>people</mat-icon>
+            <span>Utilisateurs</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/moderation" routerLinkActive="active">
+            <mat-icon>gavel</mat-icon>
+            <span>Modération</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/categories" routerLinkActive="active">
+            <mat-icon>category</mat-icon>
+            <span>Catégories</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/reports" routerLinkActive="active">
+            <mat-icon>report</mat-icon>
+            <span>Signalements</span>
+          </a>
+        </li>
+      </ul>
+    </ng-container>
+
+    <!-- Right section: Auth buttons or User menu -->
+    <div class="navbar__actions">
+      <!-- Not logged in: Login / Register -->
+      <ng-container *ngIf="!isLoggedIn">
+        <a routerLink="/auth/login" class="btn btn-ghost">Connexion</a>
+        <a routerLink="/auth/register" class="btn btn-primary">Inscription</a>
+      </ng-container>
+
+      <!-- Logged in: Profile dropdown -->
+      <ng-container *ngIf="isLoggedIn">
+        <button
+          mat-button
+          class="navbar__user-btn"
+          [matMenuTriggerFor]="userMenu"
+        >
+          <mat-icon>{{ roleIcon }}</mat-icon>
+          <span class="navbar__user-name">{{ userDisplayName }}</span>
+          <mat-icon class="navbar__chevron">expand_more</mat-icon>
+        </button>
+
+        <mat-menu #userMenu="matMenu" class="navbar__dropdown">
+          <div class="navbar__dropdown-header">
+            <mat-icon>{{ roleIcon }}</mat-icon>
+            <div class="navbar__dropdown-info">
+              <span class="navbar__dropdown-name">{{ userDisplayName }}</span>
+              <span class="navbar__dropdown-role">{{ roleLabel }}</span>
+            </div>
+          </div>
+          <div class="navbar__dropdown-divider"></div>
+          <a mat-menu-item routerLink="/profile" (click)="closeMobileMenu()">
+            <mat-icon>person</mat-icon>
+            <span>Mon Profil</span>
+          </a>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Déconnexion</span>
+          </button>
+        </mat-menu>
+      </ng-container>
+
+      <!-- Mobile hamburger button -->
+      <button
+        class="navbar__hamburger"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen"
+        aria-label="Menu de navigation"
+      >
+        <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen"></span>
+        <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen"></span>
+        <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div
+    class="navbar__mobile-overlay"
+    [class.visible]="mobileMenuOpen"
+    (click)="closeMobileMenu()"
+  ></div>
+
+  <!-- Mobile Menu -->
+  <div class="navbar__mobile-menu" [class.open]="mobileMenuOpen">
+    <!-- Mobile user info -->
+    <div class="navbar__mobile-user" *ngIf="isLoggedIn">
+      <mat-icon class="navbar__mobile-avatar">{{ roleIcon }}</mat-icon>
+      <div class="navbar__mobile-user-info">
+        <span class="navbar__mobile-name">{{ userDisplayName }}</span>
+        <span class="navbar__mobile-role">{{ roleLabel }}</span>
+      </div>
+    </div>
+
+    <div class="navbar__mobile-divider" *ngIf="isLoggedIn"></div>
+
+    <!-- Common links -->
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="navbar__mobile-link"
+      (click)="closeMobileMenu()"
+    >
+      <mat-icon>home</mat-icon>
+      <span>Accueil</span>
+    </a>
+    <a
+      routerLink="/search"
+      routerLinkActive="active"
+      class="navbar__mobile-link"
+      (click)="closeMobileMenu()"
+    >
+      <mat-icon>search</mat-icon>
+      <span>Recherche</span>
+    </a>
+    <a
+      routerLink="/map"
+      routerLinkActive="active"
+      class="navbar__mobile-link"
+      (click)="closeMobileMenu()"
+    >
+      <mat-icon>map</mat-icon>
+      <span>Carte</span>
+    </a>
+
+    <!-- CLIENT mobile links -->
+    <ng-container *ngIf="isLoggedIn && isClient">
+      <div class="navbar__mobile-divider"></div>
+      <a
+        routerLink="/favorites"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>favorite_border</mat-icon>
+        <span>Mes Favoris</span>
+      </a>
+      <a
+        routerLink="/reports"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>report</mat-icon>
+        <span>Signalement</span>
+      </a>
+    </ng-container>
+
+    <!-- PROPRIETAIRE / AGENCE mobile links -->
+    <ng-container *ngIf="isLoggedIn && isProprietaireOrAgence">
+      <div class="navbar__mobile-divider"></div>
+      <a
+        routerLink="/my-announcements"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>list_alt</mat-icon>
+        <span>Mes Annonces</span>
+      </a>
+      <a
+        routerLink="/create-announcement"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>add_circle_outline</mat-icon>
+        <span>Publier</span>
+      </a>
+      <a
+        routerLink="/visits"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>event</mat-icon>
+        <span>Visites</span>
+      </a>
+    </ng-container>
+
+    <!-- ADMIN mobile links -->
+    <ng-container *ngIf="isLoggedIn && isAdmin">
+      <div class="navbar__mobile-divider"></div>
+      <a
+        routerLink="/admin"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>dashboard</mat-icon>
+        <span>Tableau de bord</span>
+      </a>
+      <a
+        routerLink="/admin/users"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>people</mat-icon>
+        <span>Utilisateurs</span>
+      </a>
+      <a
+        routerLink="/admin/moderation"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>gavel</mat-icon>
+        <span>Modération</span>
+      </a>
+      <a
+        routerLink="/admin/categories"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>category</mat-icon>
+        <span>Catégories</span>
+      </a>
+      <a
+        routerLink="/admin/reports"
+        routerLinkActive="active"
+        class="navbar__mobile-link"
+        (click)="closeMobileMenu()"
+      >
+        <mat-icon>report</mat-icon>
+        <span>Signalements</span>
+      </a>
+    </ng-container>
+
+    <!-- Mobile bottom actions -->
+    <div class="navbar__mobile-actions">
+      <ng-container *ngIf="!isLoggedIn">
+        <a
+          routerLink="/auth/login"
+          class="btn btn-outline btn-block"
+          (click)="closeMobileMenu()"
+        >
+          Connexion
+        </a>
+        <a
+          routerLink="/auth/register"
+          class="btn btn-primary btn-block"
+          (click)="closeMobileMenu()"
+        >
+          Inscription
+        </a>
+      </ng-container>
+      <ng-container *ngIf="isLoggedIn">
+        <a
+          routerLink="/profile"
+          class="btn btn-outline btn-block"
+          (click)="closeMobileMenu()"
+        >
+          <mat-icon>person</mat-icon>
+          Mon Profil
+        </a>
+        <button
+          class="btn btn-ghost btn-block"
+          (click)="logout()"
+        >
+          <mat-icon>logout</mat-icon>
+          Déconnexion
+        </button>
+      </ng-container>
+    </div>
+  </div>
+</nav>

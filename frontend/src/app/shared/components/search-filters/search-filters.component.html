@@ -1,0 +1,99 @@
+<div class="search-filters card-flat">
+  <form [formGroup]="filterForm" (ngSubmit)="onSearch()" class="search-filters__form">
+    <!-- Row 1: Type selects + Ville -->
+    <div class="search-filters__row">
+      <div class="search-filters__field">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Type de bien</mat-label>
+          <mat-select formControlName="typeBien">
+            <mat-option *ngFor="let opt of typeBienOptions" [value]="opt.value">
+              {{ opt.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="search-filters__field">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Opération</mat-label>
+          <mat-select formControlName="typeOperation">
+            <mat-option *ngFor="let opt of typeOperationOptions" [value]="opt.value">
+              {{ opt.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="search-filters__field search-filters__field--wide">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Ville</mat-label>
+          <input matInput formControlName="ville" placeholder="Ex: Dakar" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Row 2: Price range -->
+    <div class="search-filters__row">
+      <div class="search-filters__field">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Prix min (FCFA)</mat-label>
+          <input matInput type="number" formControlName="prixMin" placeholder="0" />
+        </mat-form-field>
+      </div>
+
+      <div class="search-filters__field">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Prix max (FCFA)</mat-label>
+          <input matInput type="number" formControlName="prixMax" placeholder="0" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Row 3: Surface range + pieces + tri -->
+    <div class="search-filters__row">
+      <div class="search-filters__field">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Surface min (m²)</mat-label>
+          <input matInput type="number" formControlName="superficieMin" placeholder="0" />
+        </mat-form-field>
+      </div>
+
+      <div class="search-filters__field">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Surface max (m²)</mat-label>
+          <input matInput type="number" formControlName="superficieMax" placeholder="0" />
+        </mat-form-field>
+      </div>
+
+      <div class="search-filters__field">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Pièces min.</mat-label>
+          <input matInput type="number" formControlName="nombrePieces" placeholder="0" min="1" />
+        </mat-form-field>
+      </div>
+
+      <div class="search-filters__field">
+        <mat-form-field appearance="outline" class="search-filters__mat-field">
+          <mat-label>Trier par</mat-label>
+          <mat-select formControlName="tri">
+            <mat-option *ngFor="let opt of triOptions" [value]="opt.value">
+              {{ opt.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="search-filters__actions">
+      <button type="submit" class="btn btn-primary">
+        <mat-icon>search</mat-icon>
+        Rechercher
+      </button>
+      <button type="button" class="btn btn-outline-secondary" (click)="onReset()">
+        <mat-icon>restart_alt</mat-icon>
+        Réinitialiser
+      </button>
+    </div>
+  </form>
+</div>
