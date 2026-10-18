@@ -1,0 +1,230 @@
+<div class="register-page">
+  <div class="register-card">
+    <!-- Branding -->
+    <div class="register-card__header">
+      <a routerLink="/" class="register-card__logo">
+        <mat-icon class="register-card__logo-icon">domain</mat-icon>
+        <span class="register-card__logo-text">Immo<span class="register-card__logo-accent">Teranga</span></span>
+      </a>
+      <p class="register-card__subtitle">Créez votre compte gratuitement</p>
+    </div>
+
+    <!-- Error Alert -->
+    <div class="register-card__error" *ngIf="errorMessage">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Success Alert -->
+    <div class="register-card__success" *ngIf="successMessage">
+      <mat-icon>check_circle_outline</mat-icon>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <!-- Register Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-card__form">
+      <!-- Name row -->
+      <div class="form-row">
+        <div class="form-field form-field--half">
+          <label for="prenom" class="form-field__label">Prénom</label>
+          <div class="form-field__control">
+            <mat-icon class="form-field__icon">person</mat-icon>
+            <input
+              id="prenom"
+              type="text"
+              formControlName="prenom"
+              class="form-field__input"
+              placeholder="Prénom"
+              autocomplete="given-name"
+            />
+          </div>
+          <div class="form-field__error" *ngIf="prenom.invalid && prenom.touched">
+            <span *ngIf="prenom.hasError('required')">Le prénom est requis.</span>
+            <span *ngIf="prenom.hasError('minlength')">Minimum 2 caractères.</span>
+          </div>
+        </div>
+
+        <div class="form-field form-field--half">
+          <label for="nom" class="form-field__label">Nom</label>
+          <div class="form-field__control">
+            <mat-icon class="form-field__icon">person_outline</mat-icon>
+            <input
+              id="nom"
+              type="text"
+              formControlName="nom"
+              class="form-field__input"
+              placeholder="Nom"
+              autocomplete="family-name"
+            />
+          </div>
+          <div class="form-field__error" *ngIf="nom.invalid && nom.touched">
+            <span *ngIf="nom.hasError('required')">Le nom est requis.</span>
+            <span *ngIf="nom.hasError('minlength')">Minimum 2 caractères.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-field">
+        <label for="email" class="form-field__label">Adresse email</label>
+        <div class="form-field__control">
+          <mat-icon class="form-field__icon">email</mat-icon>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="form-field__input"
+            placeholder="votre@email.com"
+            autocomplete="email"
+          />
+        </div>
+        <div class="form-field__error" *ngIf="email.invalid && email.touched">
+          <span *ngIf="email.hasError('required')">L'email est requis.</span>
+          <span *ngIf="email.hasError('email')">Veuillez entrer un email valide.</span>
+        </div>
+      </div>
+
+      <!-- Telephone -->
+      <div class="form-field">
+        <label for="telephone" class="form-field__label">Téléphone</label>
+        <div class="form-field__control">
+          <mat-icon class="form-field__icon">phone</mat-icon>
+          <input
+            id="telephone"
+            type="tel"
+            formControlName="telephone"
+            class="form-field__input"
+            placeholder="+221 77 123 45 67"
+            autocomplete="tel"
+          />
+        </div>
+        <div class="form-field__error" *ngIf="telephone.invalid && telephone.touched">
+          <span *ngIf="telephone.hasError('pattern')">Numéro de téléphone invalide.</span>
+        </div>
+      </div>
+
+      <!-- Password row -->
+      <div class="form-row">
+        <div class="form-field form-field--half">
+          <label for="motDePasse" class="form-field__label">Mot de passe</label>
+          <div class="form-field__control">
+            <mat-icon class="form-field__icon">lock</mat-icon>
+            <input
+              id="motDePasse"
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="motDePasse"
+              class="form-field__input"
+              placeholder="6 caractères min."
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="form-field__toggle-password"
+              (click)="hidePassword = !hidePassword"
+              mat-icon-button
+              aria-label="Afficher/masquer le mot de passe"
+            >
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </div>
+          <div class="form-field__error" *ngIf="motDePasse.invalid && motDePasse.touched">
+            <span *ngIf="motDePasse.hasError('required')">Le mot de passe est requis.</span>
+            <span *ngIf="motDePasse.hasError('minlength')">Minimum 6 caractères.</span>
+          </div>
+        </div>
+
+        <div class="form-field form-field--half">
+          <label for="confirmationMotDePasse" class="form-field__label">Confirmer</label>
+          <div class="form-field__control">
+            <mat-icon class="form-field__icon">lock</mat-icon>
+            <input
+              id="confirmationMotDePasse"
+              [type]="hideConfirmPassword ? 'password' : 'text'"
+              formControlName="confirmationMotDePasse"
+              class="form-field__input"
+              placeholder="Répétez le mot de passe"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="form-field__toggle-password"
+              (click)="hideConfirmPassword = !hideConfirmPassword"
+              mat-icon-button
+              aria-label="Afficher/masquer la confirmation"
+            >
+              <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          </div>
+          <div class="form-field__error" *ngIf="confirmationMotDePasse.invalid && confirmationMotDePasse.touched">
+            <span *ngIf="confirmationMotDePasse.hasError('required')">La confirmation est requise.</span>
+          </div>
+          <div class="form-field__error" *ngIf="passwordMismatch">
+            <span>Les mots de passe ne correspondent pas.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role -->
+      <div class="form-field">
+        <label for="role" class="form-field__label">Je suis</label>
+        <div class="form-field__control">
+          <mat-icon class="form-field__icon">badge</mat-icon>
+          <select
+            id="role"
+            formControlName="role"
+            class="form-field__input form-field__select"
+          >
+            <option *ngFor="let r of roles" [value]="r.value">{{ r.label }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Adresse -->
+      <div class="form-field">
+        <label for="adresse" class="form-field__label">Adresse <span class="optional">(optionnel)</span></label>
+        <div class="form-field__control">
+          <mat-icon class="form-field__icon">location_on</mat-icon>
+          <input
+            id="adresse"
+            type="text"
+            formControlName="adresse"
+            class="form-field__input"
+            placeholder="Votre adresse"
+            autocomplete="street-address"
+          />
+        </div>
+      </div>
+
+      <!-- Nom Agence (conditional) -->
+      <div class="form-field" *ngIf="isAgence">
+        <label for="nomAgence" class="form-field__label">Nom de l'agence</label>
+        <div class="form-field__control">
+          <mat-icon class="form-field__icon">apartment</mat-icon>
+          <input
+            id="nomAgence"
+            type="text"
+            formControlName="nomAgence"
+            class="form-field__input"
+            placeholder="Nom de votre agence"
+          />
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="btn btn-primary btn-block register-card__submit"
+        [disabled]="registerForm.invalid || loading"
+      >
+        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+        <span *ngIf="!loading">Créer mon compte</span>
+      </button>
+    </form>
+
+    <!-- Login link -->
+    <div class="register-card__footer">
+      <span>Déjà inscrit ?</span>
+      <a routerLink="/auth/login" class="register-card__link">Se connecter</a>
+    </div>
+  </div>
+</div>

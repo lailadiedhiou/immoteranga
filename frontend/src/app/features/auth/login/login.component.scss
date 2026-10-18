@@ -1,0 +1,257 @@
+// Theme tokens
+$primary: #1a73e8;
+$primary-dark: #1557b0;
+$secondary: #e8751a;
+$danger: #ea4335;
+$background: #f5f5f5;
+$text: #333333;
+$text-light: #666666;
+$border: #e0e0e0;
+$white: #ffffff;
+$radius: 12px;
+$shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+$transition: 0.25s ease;
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: $background;
+}
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(135deg, #eef2f7 0%, #dce6f1 50%, #c9ddf0 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: $white;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: 40px 36px 32px;
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Header
+.login-card__header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-card__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  margin-bottom: 12px;
+}
+
+.login-card__logo-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  color: $primary;
+}
+
+.login-card__logo-text {
+  font-size: 28px;
+  font-weight: 700;
+  color: $text;
+  letter-spacing: -0.5px;
+}
+
+.login-card__logo-accent {
+  color: $primary;
+}
+
+.login-card__subtitle {
+  color: $text-light;
+  font-size: 15px;
+  margin: 0;
+}
+
+// Error alert
+.login-card__error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  color: $danger;
+  font-size: 14px;
+  margin-bottom: 24px;
+  animation: shakeX 0.4s ease;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+// Form field
+.form-field {
+  margin-bottom: 20px;
+}
+
+.form-field__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: $text;
+  margin-bottom: 6px;
+}
+
+.form-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-field__icon {
+  position: absolute;
+  left: 14px;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #9e9e9e;
+  pointer-events: none;
+  transition: color $transition;
+}
+
+.form-field__input {
+  width: 100%;
+  padding: 12px 14px 12px 44px;
+  font-size: 15px;
+  border: 1.5px solid $border;
+  border-radius: 8px;
+  outline: none;
+  background: $white;
+  color: $text;
+  transition: border-color $transition, box-shadow $transition;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: #bdbdbd;
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.12);
+  }
+
+  &:focus + .form-field__icon,
+  &:focus ~ .form-field__icon {
+    color: $primary;
+  }
+}
+
+// Toggle password
+.form-field__toggle-password {
+  position: absolute;
+  right: 4px;
+  color: #9e9e9e;
+
+  mat-icon {
+    font-size: 20px;
+  }
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+// Field error
+.form-field__error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: $danger;
+
+  &:first-child {
+    display: block;
+  }
+}
+
+// Submit button
+.login-card__submit {
+  margin-top: 8px;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  mat-spinner {
+    ::ng-deep svg {
+      stroke: $white;
+    }
+  }
+}
+
+// Footer
+.login-card__footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: $text-light;
+}
+
+.login-card__link {
+  color: $primary;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
+  transition: color $transition;
+
+  &:hover {
+    color: $primary-dark;
+    text-decoration: underline;
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .login-page {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 48px;
+  }
+
+  .login-card {
+    padding: 32px 24px 24px;
+  }
+
+  .login-card__logo-text {
+    font-size: 24px;
+  }
+}
