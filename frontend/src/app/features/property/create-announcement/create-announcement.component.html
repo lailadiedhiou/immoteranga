@@ -1,0 +1,312 @@
+<app-navbar></app-navbar>
+
+<main class="container page-wrapper">
+  <!-- Page Header -->
+  <div class="ca__header">
+    <div class="ca__header-info">
+      <h1 class="ca__title">{{ pageTitle }}</h1>
+      <p class="ca__subtitle">Remplissez les informations de votre bien immobilier</p>
+    </div>
+  </div>
+
+  <!-- Loading (edit mode) -->
+  <div *ngIf="loadingProperty" class="ca__loading">
+    <div class="ca__loading-spinner"></div>
+    <p>Chargement de l'annonce...</p>
+  </div>
+
+  <!-- Form -->
+  <form *ngIf="!loadingProperty" [formGroup]="form" (ngSubmit)="onSubmit()" class="ca__form card-elevated">
+    <!-- ===== Section: Informations générales ===== -->
+    <div class="ca__section">
+      <h2 class="ca__section-title">
+        <mat-icon>info</mat-icon>
+        Informations générales
+      </h2>
+
+      <div class="ca__row">
+        <div class="ca__col ca__col--full">
+          <label class="form-label" for="titre">Titre <span class="text-danger">*</span></label>
+          <input
+            id="titre"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="getError('titre', 'required') || getError('titre', 'minlength')"
+            formControlName="titre"
+            placeholder="Ex: Bel appartement F4 à Dakar"
+          />
+          <span class="form-error" *ngIf="getError('titre', 'required')">Le titre est requis.</span>
+          <span class="form-error" *ngIf="getError('titre', 'minlength')">Minimum 5 caractères.</span>
+        </div>
+      </div>
+
+      <div class="ca__row">
+        <div class="ca__col ca__col--full">
+          <label class="form-label" for="description">Description <span class="text-danger">*</span></label>
+          <textarea
+            id="description"
+            class="form-control form-textarea"
+            [class.is-invalid]="getError('description', 'required') || getError('description', 'minlength')"
+            formControlName="description"
+            rows="5"
+            placeholder="Décrivez votre bien en détail..."
+          ></textarea>
+          <span class="form-text">{{ form.value.description?.length || 0 }} / 2000 caractères</span>
+          <span class="form-error" *ngIf="getError('description', 'required')">La description est requise.</span>
+          <span class="form-error" *ngIf="getError('description', 'minlength')">Minimum 20 caractères.</span>
+        </div>
+      </div>
+
+      <div class="ca__row ca__row--2">
+        <div class="ca__col">
+          <label class="form-label" for="typeBien">Type de bien <span class="text-danger">*</span></label>
+          <select
+            id="typeBien"
+            class="form-control form-select"
+            [class.is-invalid]="getError('typeBien', 'required')"
+            formControlName="typeBien"
+          >
+            <option value="">Sélectionnez un type</option>
+            <option *ngFor="let opt of typeBienOptions" [value]="opt.value">{{ opt.label }}</option>
+          </select>
+          <span class="form-error" *ngIf="getError('typeBien', 'required')">Le type de bien est requis.</span>
+        </div>
+
+        <div class="ca__col">
+          <label class="form-label" for="typeOperation">Type d'opération <span class="text-danger">*</span></label>
+          <select
+            id="typeOperation"
+            class="form-control form-select"
+            [class.is-invalid]="getError('typeOperation', 'required')"
+            formControlName="typeOperation"
+          >
+            <option value="">Sélectionnez une opération</option>
+            <option *ngFor="let opt of typeOperationOptions" [value]="opt.value">{{ opt.label }}</option>
+          </select>
+          <span class="form-error" *ngIf="getError('typeOperation', 'required')">Le type d'opération est requis.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Section: Détails du bien ===== -->
+    <div class="ca__section">
+      <h2 class="ca__section-title">
+        <mat-icon>tune</mat-icon>
+        Détails du bien
+      </h2>
+
+      <div class="ca__row ca__row--3">
+        <div class="ca__col">
+          <label class="form-label" for="prix">Prix (FCFA) <span class="text-danger">*</span></label>
+          <input
+            id="prix"
+            type="number"
+            class="form-control"
+            [class.is-invalid]="getError('prix', 'required') || getError('prix', 'min')"
+            formControlName="prix"
+            placeholder="Ex: 50000000"
+          />
+          <span class="form-error" *ngIf="getError('prix', 'required')">Le prix est requis.</span>
+          <span class="form-error" *ngIf="getError('prix', 'min')">Le prix doit être positif.</span>
+        </div>
+
+        <div class="ca__col">
+          <label class="form-label" for="surface">Superficie (m²) <span class="text-danger">*</span></label>
+          <input
+            id="surface"
+            type="number"
+            class="form-control"
+            [class.is-invalid]="getError('surface', 'required') || getError('surface', 'min')"
+            formControlName="surface"
+            placeholder="Ex: 120"
+          />
+          <span class="form-error" *ngIf="getError('surface', 'required')">La superficie est requise.</span>
+          <span class="form-error" *ngIf="getError('surface', 'min')">La superficie doit être supérieure à 0.</span>
+        </div>
+
+        <div class="ca__col">
+          <label class="form-label" for="nombrePieces">Nombre de pièces</label>
+          <input
+            id="nombrePieces"
+            type="number"
+            class="form-control"
+            [class.is-invalid]="getError('nombrePieces', 'min')"
+            formControlName="nombrePieces"
+            placeholder="Ex: 5"
+          />
+        </div>
+      </div>
+
+      <div class="ca__row ca__row--2">
+        <div class="ca__col">
+          <label class="form-label" for="nombreChambres">Nombre de chambres</label>
+          <input
+            id="nombreChambres"
+            type="number"
+            class="form-control"
+            [class.is-invalid]="getError('nombreChambres', 'min')"
+            formControlName="nombreChambres"
+            placeholder="Ex: 3"
+          />
+        </div>
+
+        <div class="ca__col">
+          <label class="form-label" for="nombreSallesDeBain">Nombre de salles de bain</label>
+          <input
+            id="nombreSallesDeBain"
+            type="number"
+            class="form-control"
+            [class.is-invalid]="getError('nombreSallesDeBain', 'min')"
+            formControlName="nombreSallesDeBain"
+            placeholder="Ex: 2"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Section: Localisation ===== -->
+    <div class="ca__section">
+      <h2 class="ca__section-title">
+        <mat-icon>location_on</mat-icon>
+        Localisation
+      </h2>
+
+      <div class="ca__row ca__row--2">
+        <div class="ca__col">
+          <label class="form-label" for="ville">Ville <span class="text-danger">*</span></label>
+          <input
+            id="ville"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="getError('ville', 'required') || getError('ville', 'minlength')"
+            formControlName="ville"
+            placeholder="Ex: Dakar"
+          />
+          <span class="form-error" *ngIf="getError('ville', 'required')">La ville est requise.</span>
+          <span class="form-error" *ngIf="getError('ville', 'minlength')">Minimum 2 caractères.</span>
+        </div>
+
+        <div class="ca__col">
+          <label class="form-label" for="quartier">Quartier</label>
+          <input
+            id="quartier"
+            type="text"
+            class="form-control"
+            formControlName="quartier"
+            placeholder="Ex: Plateau, Almadies..."
+          />
+        </div>
+      </div>
+
+      <div class="ca__row">
+        <div class="ca__col ca__col--full">
+          <label class="form-label" for="adresse">Adresse <span class="text-danger">*</span></label>
+          <input
+            id="adresse"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="getError('adresse', 'required') || getError('adresse', 'minlength')"
+            formControlName="adresse"
+            placeholder="Ex: 12 Rue Carnot"
+          />
+          <span class="form-error" *ngIf="getError('adresse', 'required')">L'adresse est requise.</span>
+          <span class="form-error" *ngIf="getError('adresse', 'minlength')">Minimum 5 caractères.</span>
+        </div>
+      </div>
+
+      <div class="ca__row ca__row--2">
+        <div class="ca__col">
+          <label class="form-label" for="latitude">Latitude</label>
+          <input
+            id="latitude"
+            type="number"
+            step="any"
+            class="form-control"
+            formControlName="latitude"
+            placeholder="Ex: 14.6937"
+          />
+          <span class="form-text">Optionnel — aide au positionnement sur la carte</span>
+        </div>
+
+        <div class="ca__col">
+          <label class="form-label" for="longitude">Longitude</label>
+          <input
+            id="longitude"
+            type="number"
+            step="any"
+            class="form-control"
+            formControlName="longitude"
+            placeholder="Ex: -17.4441"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Section: Photos ===== -->
+    <div class="ca__section">
+      <h2 class="ca__section-title">
+        <mat-icon>photo_library</mat-icon>
+        Photos
+      </h2>
+
+      <!-- Existing Photos -->
+      <div class="ca__photos" *ngIf="existingPhotos.length > 0">
+        <div *ngFor="let photo of existingPhotos; let i = index" class="ca__photo-item">
+          <img [src]="photo.url" alt="Photo {{ i + 1 }}" />
+          <button
+            type="button"
+            class="ca__photo-remove"
+            (click)="onRemovePhoto(i)"
+            matTooltip="Supprimer cette photo"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+          <span class="ca__photo-order">{{ i + 1 }}</span>
+        </div>
+      </div>
+
+      <!-- Add Photo URL -->
+      <div class="ca__add-photo">
+        <label class="form-label" for="newPhotoUrl">Ajouter une photo par URL</label>
+        <div class="ca__add-photo-row">
+          <input
+            id="newPhotoUrl"
+            type="url"
+            class="form-control"
+            [(ngModel)]="newPhotoUrl"
+            [ngModelOptions]="{standalone: true}"
+            placeholder="https://example.com/photo.jpg"
+          />
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            (click)="onAddPhotoUrl()"
+            [disabled]="!newPhotoUrl.trim()"
+          >
+            <mat-icon>add_photo_alternate</mat-icon>
+            Ajouter
+          </button>
+        </div>
+        <span class="form-text">Ajoutez l'URL d'une image pour chaque photo du bien.</span>
+      </div>
+    </div>
+
+    <!-- ===== Actions ===== -->
+    <div class="ca__actions">
+      <button type="button" class="btn btn-outline-secondary btn-lg" (click)="onCancel()">
+        Annuler
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary btn-lg"
+        [disabled]="submitting || form.invalid"
+      >
+        <mat-icon *ngIf="!submitting">send</mat-icon>
+        <span *ngIf="!submitting">{{ submitLabel }}</span>
+        <span *ngIf="submitting">Enregistrement...</span>
+      </button>
+    </div>
+  </form>
+</main>
+
+<app-footer></app-footer>
