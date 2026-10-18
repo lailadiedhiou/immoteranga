@@ -1,0 +1,86 @@
+<div class="login-page">
+  <div class="login-card">
+    <!-- Branding -->
+    <div class="login-card__header">
+      <a routerLink="/" class="login-card__logo">
+        <mat-icon class="login-card__logo-icon">domain</mat-icon>
+        <span class="login-card__logo-text">Immo<span class="login-card__logo-accent">Teranga</span></span>
+      </a>
+      <p class="login-card__subtitle">Connectez-vous à votre compte</p>
+    </div>
+
+    <!-- Error Alert -->
+    <div class="login-card__error" *ngIf="errorMessage">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-card__form">
+      <!-- Email -->
+      <div class="form-field">
+        <label for="email" class="form-field__label">Adresse email</label>
+        <div class="form-field__control">
+          <mat-icon class="form-field__icon">email</mat-icon>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="form-field__input"
+            placeholder="votre@email.com"
+            autocomplete="email"
+          />
+        </div>
+        <div class="form-field__error" *ngIf="email.invalid && email.touched">
+          <span *ngIf="email.hasError('required')">L'email est requis.</span>
+          <span *ngIf="email.hasError('email')">Veuillez entrer un email valide.</span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-field">
+        <label for="motDePasse" class="form-field__label">Mot de passe</label>
+        <div class="form-field__control">
+          <mat-icon class="form-field__icon">lock</mat-icon>
+          <input
+            id="motDePasse"
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="motDePasse"
+            class="form-field__input"
+            placeholder="Votre mot de passe"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="form-field__toggle-password"
+            (click)="hidePassword = !hidePassword"
+            mat-icon-button
+            aria-label="Afficher/masquer le mot de passe"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </div>
+        <div class="form-field__error" *ngIf="motDePasse.invalid && motDePasse.touched">
+          <span *ngIf="motDePasse.hasError('required')">Le mot de passe est requis.</span>
+          <span *ngIf="motDePasse.hasError('minlength')">Le mot de passe doit contenir au moins 6 caractères.</span>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="btn btn-primary btn-block login-card__submit"
+        [disabled]="loginForm.invalid || loading"
+      >
+        <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+        <span *ngIf="!loading">Se connecter</span>
+      </button>
+    </form>
+
+    <!-- Register link -->
+    <div class="login-card__footer">
+      <span>Pas encore de compte ?</span>
+      <a routerLink="/auth/register" class="login-card__link">Créer un compte</a>
+    </div>
+  </div>
+</div>
