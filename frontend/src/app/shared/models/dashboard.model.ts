@@ -3,6 +3,9 @@ export interface DashboardAdmin {
   totalUtilisateurs: number;
   annoncesEnAttente: number;
   totalSignalements: number;
+  totalClients?: number;
+  totalProprietaires?: number;
+  totalAgences?: number;
   annoncesParMois?: { mois: string; count: number }[];
   utilisateursParRole?: { role: string; count: number }[];
   annoncesParVille?: { ville: string; count: number }[];
