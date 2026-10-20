@@ -31,11 +31,15 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/immoteranga?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: immoteranga
       SPRING_DATASOURCE_PASSWORD: immoteranga123
+      SPRING_DATASOURCE_DRIVER_CLASSNAME: com.mysql.cj.jdbc.Driver
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.MySQLDialect
+      SPRING_SQL_INIT_MODE: never
+      SPRING_H2_CONSOLE_ENABLED: "false"
     ports:
       - "8080:8080"
     depends_on:
-      mysql:
-        condition: service_healthy
+      - mysql
     networks:
       - immoteranga-network
 
