@@ -275,6 +275,8 @@ public class DataInitializer implements CommandLineRunner {
                 .annonce(annonce)
                 .statut(statut)
                 .message(message)
+                .dateVisite("2026-11-15")
+                .heureVisite("15:00")
                 .build());
     }
 }
