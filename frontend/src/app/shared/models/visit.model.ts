@@ -9,9 +9,12 @@ export enum StatutVisite {
 export interface DemandeVisite {
   id: number;
   annonceId: number;
-  demandeurId: number;
-  dateVisite: string;
-  heureVisite: string;
+  annonceTitre?: string;
+  clientId?: number;
+  clientNom?: string;
+  demandeurId?: number;
+  dateVisite?: string;
+  heureVisite?: string;
   message?: string;
   statut: StatutVisite;
   dateCreation: string;

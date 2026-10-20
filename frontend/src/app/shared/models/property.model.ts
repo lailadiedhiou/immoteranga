@@ -55,8 +55,10 @@ export interface Annonce {
   disponibilite: Disponibilite;
   dateCreation: string;
   dateModification?: string;
-  proprietaireId: number;
+  proprietaireId?: number;
   proprietaireNom?: string;
+  utilisateurId?: number;
+  utilisateurNom?: string;
   categorieId?: number;
   categorieNom?: string;
   caracteristiques?: Record<string, string>;
