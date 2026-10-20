@@ -84,9 +84,10 @@ export class VisitsComponent implements OnInit {
     }
   }
 
-  formatDate(dateStr: string): string {
-    if (!dateStr) return '—';
+  formatDate(dateStr?: string): string {
+    if (!dateStr) return '';
     const d = new Date(dateStr);
+    if (isNaN(d.getTime())) return dateStr;
     return d.toLocaleDateString('fr-FR', {
       day: 'numeric',
       month: 'long',
@@ -95,6 +96,9 @@ export class VisitsComponent implements OnInit {
   }
 
   getRequesterName(visit: DemandeVisite): string {
+    if (visit.clientNom) {
+      return visit.clientNom;
+    }
     if (visit.demandeur) {
       return `${visit.demandeur.prenom} ${visit.demandeur.nom}`;
     }
@@ -102,7 +106,7 @@ export class VisitsComponent implements OnInit {
   }
 
   getPropertyTitle(visit: DemandeVisite): string {
-    return visit.annonce?.titre || `Annonce #${visit.annonceId}`;
+    return visit.annonce?.titre || visit.annonceTitre || `Annonce #${visit.annonceId}`;
   }
 
   getPropertyPhoto(visit: DemandeVisite): string {
