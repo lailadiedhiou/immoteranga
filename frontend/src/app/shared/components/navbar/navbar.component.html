@@ -55,6 +55,12 @@
           </a>
         </li>
         <li>
+          <a routerLink="/visits" routerLinkActive="active">
+            <mat-icon>event</mat-icon>
+            <span>Mes Visites</span>
+          </a>
+        </li>
+        <li>
           <a routerLink="/reports" routerLinkActive="active">
             <mat-icon>report</mat-icon>
             <span>Signalement</span>
@@ -129,11 +135,7 @@
 
       <!-- Logged in: Profile dropdown -->
       <ng-container *ngIf="isLoggedIn">
-        <button
-          mat-button
-          class="navbar__user-btn"
-          [matMenuTriggerFor]="userMenu"
-        >
+        <button mat-button class="navbar__user-btn" [matMenuTriggerFor]="userMenu">
           <mat-icon>{{ roleIcon }}</mat-icon>
           <span class="navbar__user-name">{{ userDisplayName }}</span>
           <mat-icon class="navbar__chevron">expand_more</mat-icon>
@@ -160,12 +162,8 @@
       </ng-container>
 
       <!-- Mobile hamburger button -->
-      <button
-        class="navbar__hamburger"
-        (click)="toggleMobileMenu()"
-        [attr.aria-expanded]="mobileMenuOpen"
-        aria-label="Menu de navigation"
-      >
+      <button class="navbar__hamburger" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen"
+        aria-label="Menu de navigation">
         <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen"></span>
         <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen"></span>
         <span class="navbar__hamburger-line" [class.open]="mobileMenuOpen"></span>
@@ -174,11 +172,7 @@
   </div>
 
   <!-- Mobile Menu Overlay -->
-  <div
-    class="navbar__mobile-overlay"
-    [class.visible]="mobileMenuOpen"
-    (click)="closeMobileMenu()"
-  ></div>
+  <div class="navbar__mobile-overlay" [class.visible]="mobileMenuOpen" (click)="closeMobileMenu()"></div>
 
   <!-- Mobile Menu -->
   <div class="navbar__mobile-menu" [class.open]="mobileMenuOpen">
@@ -194,31 +188,16 @@
     <div class="navbar__mobile-divider" *ngIf="isLoggedIn"></div>
 
     <!-- Common links -->
-    <a
-      routerLink="/"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      class="navbar__mobile-link"
-      (click)="closeMobileMenu()"
-    >
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="navbar__mobile-link"
+      (click)="closeMobileMenu()">
       <mat-icon>home</mat-icon>
       <span>Accueil</span>
     </a>
-    <a
-      routerLink="/search"
-      routerLinkActive="active"
-      class="navbar__mobile-link"
-      (click)="closeMobileMenu()"
-    >
+    <a routerLink="/search" routerLinkActive="active" class="navbar__mobile-link" (click)="closeMobileMenu()">
       <mat-icon>search</mat-icon>
       <span>Recherche</span>
     </a>
-    <a
-      routerLink="/map"
-      routerLinkActive="active"
-      class="navbar__mobile-link"
-      (click)="closeMobileMenu()"
-    >
+    <a routerLink="/map" routerLinkActive="active" class="navbar__mobile-link" (click)="closeMobileMenu()">
       <mat-icon>map</mat-icon>
       <span>Carte</span>
     </a>
@@ -226,21 +205,15 @@
     <!-- CLIENT mobile links -->
     <ng-container *ngIf="isLoggedIn && isClient">
       <div class="navbar__mobile-divider"></div>
-      <a
-        routerLink="/favorites"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/favorites" routerLinkActive="active" class="navbar__mobile-link" (click)="closeMobileMenu()">
         <mat-icon>favorite_border</mat-icon>
         <span>Mes Favoris</span>
       </a>
-      <a
-        routerLink="/reports"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/visits" routerLinkActive="active" class="navbar__mobile-link" (click)="closeMobileMenu()">
+        <mat-icon>event</mat-icon>
+        <span>Mes Visites</span>
+      </a>
+      <a routerLink="/reports" routerLinkActive="active" class="navbar__mobile-link" (click)="closeMobileMenu()">
         <mat-icon>report</mat-icon>
         <span>Signalement</span>
       </a>
@@ -249,30 +222,17 @@
     <!-- PROPRIETAIRE / AGENCE mobile links -->
     <ng-container *ngIf="isLoggedIn && isProprietaireOrAgence">
       <div class="navbar__mobile-divider"></div>
-      <a
-        routerLink="/my-announcements"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/my-announcements" routerLinkActive="active" class="navbar__mobile-link"
+        (click)="closeMobileMenu()">
         <mat-icon>list_alt</mat-icon>
         <span>Mes Annonces</span>
       </a>
-      <a
-        routerLink="/create-announcement"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/create-announcement" routerLinkActive="active" class="navbar__mobile-link"
+        (click)="closeMobileMenu()">
         <mat-icon>add_circle_outline</mat-icon>
         <span>Publier</span>
       </a>
-      <a
-        routerLink="/visits"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/visits" routerLinkActive="active" class="navbar__mobile-link" (click)="closeMobileMenu()">
         <mat-icon>event</mat-icon>
         <span>Visites</span>
       </a>
@@ -281,49 +241,26 @@
     <!-- ADMIN mobile links -->
     <ng-container *ngIf="isLoggedIn && isAdmin">
       <div class="navbar__mobile-divider"></div>
-      <a
-        routerLink="/admin"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        class="navbar__mobile-link" (click)="closeMobileMenu()">
         <mat-icon>dashboard</mat-icon>
         <span>Tableau de bord</span>
       </a>
-      <a
-        routerLink="/admin/users"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/admin/users" routerLinkActive="active" class="navbar__mobile-link" (click)="closeMobileMenu()">
         <mat-icon>people</mat-icon>
         <span>Utilisateurs</span>
       </a>
-      <a
-        routerLink="/admin/moderation"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/admin/moderation" routerLinkActive="active" class="navbar__mobile-link"
+        (click)="closeMobileMenu()">
         <mat-icon>gavel</mat-icon>
         <span>Modération</span>
       </a>
-      <a
-        routerLink="/admin/categories"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/admin/categories" routerLinkActive="active" class="navbar__mobile-link"
+        (click)="closeMobileMenu()">
         <mat-icon>category</mat-icon>
         <span>Catégories</span>
       </a>
-      <a
-        routerLink="/admin/reports"
-        routerLinkActive="active"
-        class="navbar__mobile-link"
-        (click)="closeMobileMenu()"
-      >
+      <a routerLink="/admin/reports" routerLinkActive="active" class="navbar__mobile-link" (click)="closeMobileMenu()">
         <mat-icon>report</mat-icon>
         <span>Signalements</span>
       </a>
@@ -332,34 +269,19 @@
     <!-- Mobile bottom actions -->
     <div class="navbar__mobile-actions">
       <ng-container *ngIf="!isLoggedIn">
-        <a
-          routerLink="/auth/login"
-          class="btn btn-outline btn-block"
-          (click)="closeMobileMenu()"
-        >
+        <a routerLink="/auth/login" class="btn btn-outline btn-block" (click)="closeMobileMenu()">
           Connexion
         </a>
-        <a
-          routerLink="/auth/register"
-          class="btn btn-primary btn-block"
-          (click)="closeMobileMenu()"
-        >
+        <a routerLink="/auth/register" class="btn btn-primary btn-block" (click)="closeMobileMenu()">
           Inscription
         </a>
       </ng-container>
       <ng-container *ngIf="isLoggedIn">
-        <a
-          routerLink="/profile"
-          class="btn btn-outline btn-block"
-          (click)="closeMobileMenu()"
-        >
+        <a routerLink="/profile" class="btn btn-outline btn-block" (click)="closeMobileMenu()">
           <mat-icon>person</mat-icon>
           Mon Profil
         </a>
-        <button
-          class="btn btn-ghost btn-block"
-          (click)="logout()"
-        >
+        <button class="btn btn-ghost btn-block" (click)="logout()">
           <mat-icon>logout</mat-icon>
           Déconnexion
         </button>
