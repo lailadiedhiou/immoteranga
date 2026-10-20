@@ -69,7 +69,7 @@
             </div>
             <div class="detail-item">
               <mat-icon>person</mat-icon>
-              <span>{{ annonce.proprietaireNom || 'Propriétaire #' + annonce.proprietaireId }}</span>
+              <span>{{ annonce.utilisateurNom || annonce.proprietaireNom || 'Propriétaire #' + (annonce.utilisateurId || annonce.proprietaireId) }}</span>
             </div>
             <div class="detail-item">
               <mat-icon>calendar_today</mat-icon>

@@ -107,19 +107,19 @@ export class AdminDashboardComponent implements OnInit {
     this.secondaryStats = [
       {
         label: 'Clients',
-        value: roleMap.get('CLIENT') ?? 0,
+        value: this.dashboard.totalClients ?? roleMap.get('CLIENT') ?? 0,
         icon: 'person',
         link: '/admin/users?role=CLIENT',
       },
       {
         label: 'Propriétaires',
-        value: roleMap.get('PROPRIETAIRE') ?? 0,
+        value: this.dashboard.totalProprietaires ?? roleMap.get('PROPRIETAIRE') ?? 0,
         icon: 'home',
         link: '/admin/users?role=PROPRIETAIRE',
       },
       {
         label: 'Agences',
-        value: roleMap.get('AGENCE') ?? 0,
+        value: this.dashboard.totalAgences ?? roleMap.get('AGENCE') ?? 0,
         icon: 'business',
         link: '/admin/users?role=AGENCE',
       },
