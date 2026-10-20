@@ -188,7 +188,7 @@
               <div class="visit-card__info">
                 <div class="visit-card__date">
                   <mat-icon>event</mat-icon>
-                  {{ visit.dateVisite | date:'dd/MM/yyyy' }} à {{ visit.heureVisite }}
+                  {{ (visit.dateVisite || visit.dateCreation) | date:'dd/MM/yyyy' }}{{ visit.heureVisite ? ' à ' + visit.heureVisite : '' }}
                 </div>
                 <div class="visit-card__message" *ngIf="visit.message">
                   {{ visit.message }}

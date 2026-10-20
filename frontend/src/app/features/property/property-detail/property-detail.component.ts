@@ -194,7 +194,7 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
   }
 
   get ownerName(): string {
-    return this.property?.proprietaireNom || 'Propriétaire';
+    return this.property?.utilisateurNom || this.property?.proprietaireNom || 'Propriétaire';
   }
 
   get ownerRole(): string {
@@ -388,9 +388,9 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
   }
 
   private loadVisitRequests(): void {
-    this.visitService.getAnnonceVisits(this.propertyId).subscribe({
+    this.visitService.getMyRequests().subscribe({
       next: (visits) => {
-        this.visitRequests = visits;
+        this.visitRequests = (visits || []).filter(v => v.annonceId === this.propertyId);
       },
       error: () => {
         this.visitRequests = [];
