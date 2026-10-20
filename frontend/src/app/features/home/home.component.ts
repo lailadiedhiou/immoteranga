@@ -4,10 +4,12 @@ import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { FooterComponent } from '../../shared/components/footer/footer.component';
 import { PropertyCardComponent } from '../../shared/components/property-card/property-card.component';
 import { PropertyService } from '../../core/services/property.service';
+import { FavoriteService } from '../../core/services/favorite.service';
 import { AuthService } from '../../core/services/auth.service';
 import { Annonce, TypeBien } from '../../shared/models/property.model';
 
@@ -64,6 +66,7 @@ const STEPS: Step[] = [
     FormsModule,
     MatIconModule,
     MatButtonModule,
+    MatSnackBarModule,
     NavbarComponent,
     FooterComponent,
     PropertyCardComponent,
@@ -73,12 +76,15 @@ const STEPS: Step[] = [
 })
 export class HomeComponent implements OnInit {
   private readonly propertyService = inject(PropertyService);
+  private readonly favoriteService = inject(FavoriteService);
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
+  private readonly snackBar = inject(MatSnackBar);
 
   propertyTypes = PROPERTY_TYPES;
   steps = STEPS;
   latestProperties: Annonce[] = [];
+  favoritedIds = new Set<number>();
   loadingProperties = false;
   searchVille = '';
 
@@ -101,6 +107,9 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadLatestProperties();
+    if (this.isLoggedIn) {
+      this.loadFavorites();
+    }
   }
 
   onSearch(): void {
@@ -115,8 +124,50 @@ export class HomeComponent implements OnInit {
     this.router.navigate(['/search'], { queryParams: { typeBien: type } });
   }
 
-  onToggleFavorite(_propertyId: number): void {
-    // No-op on home page (just for card compatibility)
+  isFavorited(propertyId: number): boolean {
+    return this.favoritedIds.has(propertyId);
+  }
+
+  onToggleFavorite(propertyId: number): void {
+    if (!this.isLoggedIn) {
+      this.snackBar.open('Connectez-vous pour ajouter aux favoris', 'Fermer', { duration: 3000 });
+      return;
+    }
+
+    if (this.favoritedIds.has(propertyId)) {
+      this.favoritedIds.delete(propertyId);
+      this.favoriteService.removeFavorite(propertyId).subscribe({
+        next: () => {
+          this.snackBar.open('Retiré des favoris', 'Fermer', { duration: 2000 });
+        },
+        error: () => {
+          this.favoritedIds.add(propertyId);
+          this.snackBar.open('Erreur lors du retrait des favoris', 'Fermer', { duration: 3000 });
+        },
+      });
+    } else {
+      this.favoritedIds.add(propertyId);
+      this.favoriteService.addFavorite(propertyId).subscribe({
+        next: () => {
+          this.snackBar.open('Ajouté aux favoris', 'Fermer', { duration: 2000 });
+        },
+        error: () => {
+          this.favoritedIds.delete(propertyId);
+          this.snackBar.open('Erreur lors de l\'ajout aux favoris', 'Fermer', { duration: 3000 });
+        },
+      });
+    }
+  }
+
+  private loadFavorites(): void {
+    this.favoriteService.getFavorites().subscribe({
+      next: (favorites) => {
+        this.favoritedIds = new Set((favorites || []).map(f => f.annonce?.id || f.annonceId));
+      },
+      error: () => {
+        this.favoritedIds = new Set();
+      },
+    });
   }
 
   private loadLatestProperties(): void {
