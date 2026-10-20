@@ -29,6 +29,10 @@ public class DemandeVisite {
     @Column(columnDefinition = "TEXT")
     private String message;
 
+    private String dateVisite;
+
+    private String heureVisite;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     @Builder.Default

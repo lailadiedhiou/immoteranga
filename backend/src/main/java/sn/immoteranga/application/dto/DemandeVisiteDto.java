@@ -20,6 +20,8 @@ public class DemandeVisiteDto {
     private Long annonceId;
     private String annonceTitre;
     private String message;
+    private String dateVisite;
+    private String heureVisite;
     private StatutVisite statut;
     private LocalDateTime dateCreation;
 }

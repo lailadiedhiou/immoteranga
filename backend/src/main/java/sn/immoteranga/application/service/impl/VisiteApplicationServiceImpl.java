@@ -46,6 +46,8 @@ public class VisiteApplicationServiceImpl implements VisiteApplicationService {
                 .client(client)
                 .annonce(annonce)
                 .message(dto.getMessage())
+                .dateVisite(dto.getDateVisite())
+                .heureVisite(dto.getHeureVisite())
                 .statut(StatutVisite.EN_ATTENTE)
                 .build();
 
@@ -119,6 +121,8 @@ public class VisiteApplicationServiceImpl implements VisiteApplicationService {
                 .annonceId(demande.getAnnonce().getId())
                 .annonceTitre(demande.getAnnonce().getTitre())
                 .message(demande.getMessage())
+                .dateVisite(demande.getDateVisite())
+                .heureVisite(demande.getHeureVisite())
                 .statut(demande.getStatut())
                 .dateCreation(demande.getDateCreation())
                 .build();
