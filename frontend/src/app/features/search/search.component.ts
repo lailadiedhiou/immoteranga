@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { FooterComponent } from '../../shared/components/footer/footer.component';
 import { SearchFiltersComponent, SearchFilters } from '../../shared/components/search-filters/search-filters.component';
@@ -21,6 +22,7 @@ import { Annonce } from '../../shared/models/property.model';
     RouterModule,
     MatIconModule,
     MatButtonModule,
+    MatSnackBarModule,
     NavbarComponent,
     FooterComponent,
     SearchFiltersComponent,
@@ -34,6 +36,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   private readonly propertyService = inject(PropertyService);
   private readonly favoriteService = inject(FavoriteService);
   private readonly authService = inject(AuthService);
+  private readonly snackBar = inject(MatSnackBar);
 
   properties: Annonce[] = [];
   totalResults = 0;
@@ -113,21 +116,31 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   onToggleFavorite(propertyId: number): void {
-    if (!this.isLoggedIn) return;
+    if (!this.isLoggedIn) {
+      this.snackBar.open('Connectez-vous pour ajouter aux favoris', 'Fermer', { duration: 3000 });
+      return;
+    }
 
     if (this.favoritedIds.has(propertyId)) {
       this.favoritedIds.delete(propertyId);
       this.favoriteService.removeFavorite(propertyId).subscribe({
+        next: () => {
+          this.snackBar.open('Retiré des favoris', 'Fermer', { duration: 2000 });
+        },
         error: () => {
-          // Restore favorite status on error
           this.favoritedIds.add(propertyId);
+          this.snackBar.open('Erreur lors du retrait des favoris', 'Fermer', { duration: 3000 });
         },
       });
     } else {
       this.favoritedIds.add(propertyId);
       this.favoriteService.addFavorite(propertyId).subscribe({
+        next: () => {
+          this.snackBar.open('Ajouté aux favoris', 'Fermer', { duration: 2000 });
+        },
         error: () => {
           this.favoritedIds.delete(propertyId);
+          this.snackBar.open('Erreur lors de l\'ajout aux favoris', 'Fermer', { duration: 3000 });
         },
       });
     }
