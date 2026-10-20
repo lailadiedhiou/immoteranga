@@ -15,7 +15,7 @@ export class FavoriteService {
   }
 
   addFavorite(annonceId: number): Observable<Favori> {
-    return this.api.post<Favori>('/favoris', { annonceId });
+    return this.api.post<Favori>(`/favoris?annonceId=${annonceId}`, { annonceId });
   }
 
   removeFavorite(id: number): Observable<void> {

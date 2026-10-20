@@ -16,6 +16,10 @@
     <mat-icon>business</mat-icon>
     <span>Vue propriétaire — demandes reçues sur vos annonces</span>
   </div>
+  <div class="visits__role-badge" *ngIf="!isOwner">
+    <mat-icon>person</mat-icon>
+    <span>Mes demandes de visite envoyées</span>
+  </div>
 
   <!-- Loading Skeleton -->
   <div *ngIf="loading" class="visits__list">
@@ -60,9 +64,9 @@
             <mat-icon>person</mat-icon>
             <span><strong>Demandeur :</strong> {{ getRequesterName(visit) }}</span>
           </div>
-          <div class="visits__item-meta-row">
+          <div class="visits__item-meta-row" *ngIf="visit.dateVisite || visit.dateCreation">
             <mat-icon>event</mat-icon>
-            <span>{{ formatDate(visit.dateVisite) }} à {{ visit.heureVisite }}</span>
+            <span>{{ formatDate(visit.dateVisite || visit.dateCreation) }}{{ visit.heureVisite ? ' à ' + visit.heureVisite : '' }}</span>
           </div>
           <div class="visits__item-meta-row" *ngIf="getPropertyPrice(visit)">
             <mat-icon>payments</mat-icon>
