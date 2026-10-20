@@ -190,10 +190,12 @@ $navbar-z: 1000;
       &:nth-child(1) {
         transform: translateY(7px) rotate(45deg);
       }
+
       &:nth-child(2) {
         opacity: 0;
         transform: scaleX(0);
       }
+
       &:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
       }
@@ -363,6 +365,7 @@ $navbar-z: 1000;
 // ===== Responsive =====
 @media (max-width: 1024px) {
   .navbar {
+
     &__links,
     &__links--role {
       display: none !important;
@@ -387,6 +390,46 @@ $navbar-z: 1000;
 
     &__chevron {
       display: none !important;
+    }
+  }
+}
+
+// ===== Desktop large — navbar adaptative =====
+@media (min-width: 1025px) and (max-width: 1400px) {
+  .navbar {
+    &__inner {
+      gap: 1rem; // réduit l'espacement
+    }
+
+    &__links {
+      gap: 0.125rem;
+
+      a {
+        padding: 0.5rem 0.5rem; // padding plus compact
+        font-size: 0.8125rem; // légèrement plus petit
+
+        span {
+          display: inline; // garder le texte visible
+        }
+      }
+
+      &--role {
+        padding-left: 0.375rem;
+        margin-left: 0.125rem;
+      }
+    }
+
+    &__user-name {
+      max-width: 100px; // nom plus court pour gagner de la place
+    }
+  }
+}
+
+// ===== Desktop très large — tout visible =====
+@media (min-width: 1401px) {
+  .navbar {
+    &__inner {
+      gap: 1.5rem;
     }
   }
 }
