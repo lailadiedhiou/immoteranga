@@ -16,4 +16,8 @@ public class DemandeVisiteRequestDto {
     private Long annonceId;
 
     private String message;
+
+    private String dateVisite;
+
+    private String heureVisite;
 }
