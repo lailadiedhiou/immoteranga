@@ -34,12 +34,25 @@ public class FavoriController {
 
     @PostMapping
     @Operation(summary = "Ajouter un favori", description = "Ajoute une annonce aux favoris")
-    public ResponseEntity<FavoriDto> addFavori(@RequestParam Long annonceId,
+    public ResponseEntity<FavoriDto> addFavori(@RequestParam(required = false) Long annonceId,
+                                              @RequestBody(required = false) java.util.Map<String, Object> body,
                                               @AuthenticationPrincipal UserDetails userDetails) {
+        Long targetId = annonceId;
+        if (targetId == null && body != null && body.containsKey("annonceId")) {
+            Object raw = body.get("annonceId");
+            if (raw instanceof Number) {
+                targetId = ((Number) raw).longValue();
+            } else if (raw instanceof String) {
+                targetId = Long.parseLong((String) raw);
+            }
+        }
+        if (targetId == null) {
+            throw new IllegalArgumentException("L'identifiant annonceId est obligatoire");
+        }
         Utilisateur utilisateur = utilisateurRepositoryPort.findByEmail(userDetails.getUsername())
                 .orElseThrow();
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(favoriApplicationService.add(utilisateur.getId(), annonceId));
+                .body(favoriApplicationService.add(utilisateur.getId(), targetId));
     }
 
     @DeleteMapping("/{annonceId}")
