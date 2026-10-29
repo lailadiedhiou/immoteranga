@@ -157,4 +157,9 @@ public class AnnonceRepositoryAdapter implements AnnonceRepositoryPort {
     public long countByUtilisateurIdAndStatut(Long utilisateurId, StatutValidation statut) {
         return jpaRepository.countByUtilisateurIdAndStatut(utilisateurId, statut);
     }
+
+    @Override
+    public long countByCategorieId(Long categorieId) {
+        return jpaRepository.countByCategorie_Id(categorieId);
+    }
 }

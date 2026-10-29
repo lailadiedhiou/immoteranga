@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import sn.immoteranga.application.dto.CategorieBienDto;
 import sn.immoteranga.application.service.CategorieApplicationService;
 import sn.immoteranga.domain.model.CategorieBien;
+import sn.immoteranga.domain.repository.AnnonceRepositoryPort;
 import sn.immoteranga.domain.repository.CategorieBienRepositoryPort;
 
 import java.util.List;
@@ -12,9 +13,12 @@ import java.util.List;
 public class CategorieApplicationServiceImpl implements CategorieApplicationService {
 
     private final CategorieBienRepositoryPort categorieRepository;
+    private final AnnonceRepositoryPort annonceRepository;
 
-    public CategorieApplicationServiceImpl(CategorieBienRepositoryPort categorieRepository) {
+    public CategorieApplicationServiceImpl(CategorieBienRepositoryPort categorieRepository,
+                                            AnnonceRepositoryPort annonceRepository) {
         this.categorieRepository = categorieRepository;
+        this.annonceRepository = annonceRepository;
     }
 
     @Override
@@ -67,6 +71,7 @@ public class CategorieApplicationServiceImpl implements CategorieApplicationServ
                 .id(categorie.getId())
                 .nom(categorie.getNom())
                 .description(categorie.getDescription())
+                .nombreAnnonces(annonceRepository.countByCategorieId(categorie.getId()))
                 .build();
     }
 }
