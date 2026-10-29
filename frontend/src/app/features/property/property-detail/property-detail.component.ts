@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -11,8 +11,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
-import { FooterComponent } from '../../../shared/components/footer/footer.component';
 import { PropertyService } from '../../../core/services/property.service';
 import { FavoriteService } from '../../../core/services/favorite.service';
 import { VisitService } from '../../../core/services/visit.service';
@@ -23,7 +21,9 @@ import {
 } from '../../../shared/models/property.model';
 import { DemandeVisite, DemandeVisiteRequest, StatutVisite } from '../../../shared/models/visit.model';
 import { MotifSignalement } from '../../../shared/models/report.model';
-
+import { OwnerDialogComponent } from '../../../shared/components/owner-dialog/owner-dialog.component';
+import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
+import { FooterComponent } from '../../../shared/components/footer/footer.component';
 interface TypeBienLabel {
   value: TypeBien;
   label: string;
@@ -89,6 +89,7 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
   private readonly fb = inject(FormBuilder);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   property!: Annonce;
   propertyId = 0;
@@ -198,7 +199,6 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
   }
 
   get ownerRole(): string {
-    // Infer from the property
     return '';
   }
 
@@ -225,6 +225,25 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
     }
   }
 
+  showOwnerInfo(): void {
+    if (!this.property) return;
+
+    const ownerData = {
+      prenom: (this.property as any).utilisateurPrenom || '',
+      nom: (this.property as any).utilisateurNom || '',
+      email: (this.property as any).utilisateurEmail || 'Non disponible',
+      telephone: (this.property as any).utilisateurTelephone || 'Non disponible',
+      nomAgence: (this.property as any).utilisateurNomAgence || null,
+      adresse: (this.property as any).utilisateurAdresse || null,
+      role: this.ownerRole || 'PROPRIETAIRE'
+    };
+
+    this.dialog.open(OwnerDialogComponent, {
+      data: ownerData,
+      width: '400px'
+    });
+  }
+
   ngOnInit(): void {
     this.routeSub = this.route.paramMap.subscribe(params => {
       const id = params.get('id');
@@ -242,17 +261,20 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
   // ===== Photo Gallery =====
   selectPhoto(index: number): void {
     this.selectedPhotoIndex = index;
+    this.cdr.detectChanges();
   }
 
   prevPhoto(): void {
     if (this.sortedPhotos.length > 1) {
       this.selectedPhotoIndex = (this.selectedPhotoIndex - 1 + this.sortedPhotos.length) % this.sortedPhotos.length;
+      this.cdr.detectChanges();
     }
   }
 
   nextPhoto(): void {
     if (this.sortedPhotos.length > 1) {
       this.selectedPhotoIndex = (this.selectedPhotoIndex + 1) % this.sortedPhotos.length;
+      this.cdr.detectChanges();
     }
   }
 
@@ -268,10 +290,12 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
         next: () => {
           this.isFavorited = false;
           this.favoriteLoading = false;
+          this.cdr.detectChanges();
           this.snackBar.open('Retiré des favoris', 'Fermer', { duration: 2000 });
         },
         error: () => {
           this.favoriteLoading = false;
+          this.cdr.detectChanges();
           this.snackBar.open('Erreur lors du retrait des favoris', 'Fermer', { duration: 3000 });
         },
       });
@@ -280,10 +304,12 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
         next: () => {
           this.isFavorited = true;
           this.favoriteLoading = false;
+          this.cdr.detectChanges();
           this.snackBar.open('Ajouté aux favoris', 'Fermer', { duration: 2000 });
         },
         error: () => {
           this.favoriteLoading = false;
+          this.cdr.detectChanges();
           this.snackBar.open('Erreur lors de l\'ajout aux favoris', 'Fermer', { duration: 3000 });
         },
       });
@@ -298,6 +324,7 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
     }
     this.showVisitForm = !this.showVisitForm;
     this.showReportForm = false;
+    this.cdr.detectChanges();
   }
 
   submitVisit(): void {
@@ -316,10 +343,12 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
       next: () => {
         this.showVisitForm = false;
         this.visitForm.reset();
+        this.cdr.detectChanges();
         this.snackBar.open('Demande de visite envoyée avec succès', 'Fermer', { duration: 3000 });
         this.loadVisitRequests();
       },
       error: () => {
+        this.cdr.detectChanges();
         this.snackBar.open('Erreur lors de l\'envoi de la demande de visite', 'Fermer', { duration: 3000 });
       },
     });
@@ -333,6 +362,7 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
     }
     this.showReportForm = !this.showReportForm;
     this.showVisitForm = false;
+    this.cdr.detectChanges();
   }
 
   submitReport(): void {
@@ -349,9 +379,11 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
       next: () => {
         this.showReportForm = false;
         this.reportForm.reset();
+        this.cdr.detectChanges();
         this.snackBar.open('Signalement envoyé avec succès', 'Fermer', { duration: 3000 });
       },
       error: () => {
+        this.cdr.detectChanges();
         this.snackBar.open('Erreur lors de l\'envoi du signalement', 'Fermer', { duration: 3000 });
       },
     });
@@ -359,10 +391,13 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
 
   private loadProperty(): void {
     this.loading = true;
+    this.cdr.detectChanges();
     this.propertyService.getPropertyById(this.propertyId).subscribe({
       next: (property) => {
         this.property = property;
         this.loading = false;
+        this.cdr.detectChanges();
+
         if (this.isLoggedIn) {
           this.checkFavoriteStatus();
           if (this.isClient) {
@@ -372,6 +407,7 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
       },
       error: () => {
         this.loading = false;
+        this.cdr.detectChanges();
       },
     });
   }
@@ -380,9 +416,11 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
     this.favoriteService.isFavorite(this.propertyId).subscribe({
       next: (isFav) => {
         this.isFavorited = isFav;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.isFavorited = false;
+        this.cdr.detectChanges();
       },
     });
   }
@@ -391,9 +429,11 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
     this.visitService.getMyRequests().subscribe({
       next: (visits) => {
         this.visitRequests = (visits || []).filter(v => v.annonceId === this.propertyId);
+        this.cdr.detectChanges();
       },
       error: () => {
         this.visitRequests = [];
+        this.cdr.detectChanges();
       },
     });
   }
