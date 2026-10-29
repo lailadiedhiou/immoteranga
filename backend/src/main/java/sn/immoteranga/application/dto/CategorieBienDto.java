@@ -14,4 +14,5 @@ public class CategorieBienDto {
     private Long id;
     private String nom;
     private String description;
+    private long nombreAnnonces;
 }
