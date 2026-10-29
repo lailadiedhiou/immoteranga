@@ -18,12 +18,8 @@
         <div class="gallery">
           <!-- Main photo -->
           <div class="gallery__main">
-            <img
-              *ngIf="sortedPhotos.length > 0; else noPhoto"
-              [src]="sortedPhotos[selectedPhotoIndex]?.url"
-              [alt]="property.titre"
-              class="gallery__main-img"
-            />
+            <img *ngIf="sortedPhotos.length > 0; else noPhoto" [src]="sortedPhotos[selectedPhotoIndex]?.url"
+              [alt]="property.titre" class="gallery__main-img" />
             <ng-template #noPhoto>
               <div class="gallery__main-placeholder">
                 <mat-icon>domain</mat-icon>
@@ -32,18 +28,10 @@
             </ng-template>
 
             <!-- Navigation arrows -->
-            <button
-              *ngIf="sortedPhotos.length > 1"
-              class="gallery__nav gallery__nav--prev"
-              (click)="prevPhoto()"
-            >
+            <button *ngIf="sortedPhotos.length > 1" class="gallery__nav gallery__nav--prev" (click)="prevPhoto()">
               <mat-icon>chevron_left</mat-icon>
             </button>
-            <button
-              *ngIf="sortedPhotos.length > 1"
-              class="gallery__nav gallery__nav--next"
-              (click)="nextPhoto()"
-            >
+            <button *ngIf="sortedPhotos.length > 1" class="gallery__nav gallery__nav--next" (click)="nextPhoto()">
               <mat-icon>chevron_right</mat-icon>
             </button>
 
@@ -55,12 +43,8 @@
 
           <!-- Thumbnails -->
           <div class="gallery__thumbs" *ngIf="sortedPhotos.length > 1">
-            <div
-              *ngFor="let photo of sortedPhotos; let i = index"
-              class="gallery__thumb"
-              [class.gallery__thumb--active]="i === selectedPhotoIndex"
-              (click)="selectPhoto(i)"
-            >
+            <div *ngFor="let photo of sortedPhotos; let i = index" class="gallery__thumb"
+              [class.gallery__thumb--active]="i === selectedPhotoIndex" (click)="selectPhoto(i)">
               <img [src]="photo.url" [alt]="'Photo ' + (i + 1)" />
             </div>
           </div>
@@ -188,7 +172,7 @@
               <div class="visit-card__info">
                 <div class="visit-card__date">
                   <mat-icon>event</mat-icon>
-                  {{ (visit.dateVisite || visit.dateCreation) | date:'dd/MM/yyyy' }}{{ visit.heureVisite ? ' à ' + visit.heureVisite : '' }}
+                  {{ visit.dateVisite | date:'dd/MM/yyyy' }} à {{ visit.heureVisite }}
                 </div>
                 <div class="visit-card__message" *ngIf="visit.message">
                   {{ visit.message }}
@@ -211,32 +195,21 @@
           <h3 class="sidebar-card__title">Actions</h3>
 
           <!-- Visit button -->
-          <button
-            class="btn btn-primary btn-block mb-1"
-            (click)="toggleVisitForm()"
-            *ngIf="isLoggedIn && isClient && property.disponibilite === Disponibilite.DISPONIBLE"
-          >
+          <button class="btn btn-primary btn-block mb-1" (click)="toggleVisitForm()"
+            *ngIf="isLoggedIn && isClient && property.disponibilite === Disponibilite.DISPONIBLE">
             <mat-icon>event_available</mat-icon>
             {{ showVisitForm ? 'Annuler' : 'Demander une visite' }}
           </button>
 
           <!-- Favorite button -->
-          <button
-            class="btn btn-block mb-1"
-            [ngClass]="isFavorited ? 'btn-danger' : 'btn-outline-secondary'"
-            (click)="toggleFavorite()"
-            [disabled]="favoriteLoading"
-          >
+          <button class="btn btn-block mb-1" [ngClass]="isFavorited ? 'btn-danger' : 'btn-outline-secondary'"
+            (click)="toggleFavorite()" [disabled]="favoriteLoading">
             <mat-icon>{{ isFavorited ? 'favorite' : 'favorite_border' }}</mat-icon>
             {{ isFavorited ? 'Retirer des favoris' : 'Ajouter aux favoris' }}
           </button>
 
           <!-- Report button -->
-          <button
-            class="btn btn-ghost btn-block"
-            (click)="toggleReportForm()"
-            *ngIf="isLoggedIn"
-          >
+          <button class="btn btn-ghost btn-block" (click)="toggleReportForm()" *ngIf="isLoggedIn">
             <mat-icon>flag</mat-icon>
             {{ showReportForm ? 'Annuler le signalement' : 'Signaler cette annonce' }}
           </button>
@@ -251,34 +224,24 @@
           <form [formGroup]="visitForm" (ngSubmit)="submitVisit()" class="sidebar-card__form">
             <div class="form-group">
               <label class="form-label">Date de visite *</label>
-              <input
-                type="date"
-                class="form-control"
-                formControlName="dateVisite"
-              />
-              <div class="form-error" *ngIf="visitForm.get('dateVisite')?.touched && visitForm.get('dateVisite')?.invalid">
+              <input type="date" class="form-control" formControlName="dateVisite" />
+              <div class="form-error"
+                *ngIf="visitForm.get('dateVisite')?.touched && visitForm.get('dateVisite')?.invalid">
                 Date requise
               </div>
             </div>
             <div class="form-group">
               <label class="form-label">Heure *</label>
-              <input
-                type="time"
-                class="form-control"
-                formControlName="heureVisite"
-              />
-              <div class="form-error" *ngIf="visitForm.get('heureVisite')?.touched && visitForm.get('heureVisite')?.invalid">
+              <input type="time" class="form-control" formControlName="heureVisite" />
+              <div class="form-error"
+                *ngIf="visitForm.get('heureVisite')?.touched && visitForm.get('heureVisite')?.invalid">
                 Heure requise
               </div>
             </div>
             <div class="form-group">
               <label class="form-label">Message</label>
-              <textarea
-                class="form-control form-textarea"
-                formControlName="message"
-                placeholder="Précisez vos disponibilités..."
-                rows="3"
-              ></textarea>
+              <textarea class="form-control form-textarea" formControlName="message"
+                placeholder="Précisez vos disponibilités..." rows="3"></textarea>
             </div>
             <button type="submit" class="btn btn-success btn-block">
               <mat-icon>send</mat-icon>
@@ -308,12 +271,8 @@
             </div>
             <div class="form-group">
               <label class="form-label">Description</label>
-              <textarea
-                class="form-control form-textarea"
-                formControlName="description"
-                placeholder="Décrivez le problème..."
-                rows="3"
-              ></textarea>
+              <textarea class="form-control form-textarea" formControlName="description"
+                placeholder="Décrivez le problème..." rows="3"></textarea>
             </div>
             <button type="submit" class="btn btn-danger btn-block">
               <mat-icon>report</mat-icon>
@@ -322,19 +281,24 @@
           </form>
         </div>
 
-        <!-- Contact Info Card -->
+        <!-- Contact Info Card — PROPRIÉTAIRE CLIQUABLE -->
         <div class="sidebar-card">
           <h3 class="sidebar-card__title">
             <mat-icon>person</mat-icon>
             Propriétaire
           </h3>
-          <div class="sidebar-card__owner">
+          <div class="sidebar-card__owner" (click)="showOwnerInfo()" style="cursor: pointer;"
+            title="Cliquez pour voir les informations">
             <div class="owner-avatar">
               <mat-icon>person</mat-icon>
             </div>
             <div class="owner-info">
               <span class="owner-info__name">{{ ownerName }}</span>
               <span class="owner-info__role" *ngIf="ownerRole">{{ ownerRole }}</span>
+              <span class="owner-info__hint"
+                style="display:block; font-size: 0.75rem; color: var(--color-primary); margin-top: 0.25rem;">
+                Cliquez pour voir les informations
+              </span>
             </div>
           </div>
         </div>
