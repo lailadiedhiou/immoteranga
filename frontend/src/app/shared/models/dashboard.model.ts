@@ -34,3 +34,9 @@ export interface DashboardProprietaire {
     annonceTitre?: string;
   }>;
 }
+/** Chiffres publics affichés dans le hero de la page d'accueil. */
+export interface StatistiquesPubliques {
+  totalAnnonces: number;
+  totalProprietaires: number;
+  totalVilles: number;
+}

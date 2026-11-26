@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import sn.immoteranga.application.dto.DashboardAdminDto;
 import sn.immoteranga.application.dto.DashboardProprietaireDto;
+import sn.immoteranga.application.dto.StatistiquesPubliquesDto;
 import sn.immoteranga.application.service.DashboardApplicationService;
 import sn.immoteranga.domain.model.Utilisateur;
 import sn.immoteranga.domain.repository.UtilisateurRepositoryPort;
@@ -30,6 +31,12 @@ public class DashboardController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<DashboardAdminDto> getAdminDashboard() {
         return ResponseEntity.ok(dashboardApplicationService.getAdminDashboard());
+    }
+
+    @GetMapping("/public")
+    @Operation(summary = "Statistiques publiques", description = "Chiffres cles affiches sur la page d'accueil (accessible sans connexion)")
+    public ResponseEntity<StatistiquesPubliquesDto> getStatistiquesPubliques() {
+        return ResponseEntity.ok(dashboardApplicationService.getStatistiquesPubliques());
     }
 
     @GetMapping("/proprietaire")

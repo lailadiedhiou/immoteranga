@@ -27,4 +27,7 @@ public interface AnnonceJpaRepository extends JpaRepository<Annonce, Long>, JpaS
     long countByUtilisateurIdAndStatut(@Param("utilisateurId") Long utilisateurId, @Param("statut") StatutValidation statut);
 
     long countByCategorie_Id(Long categorieId);
+
+    @Query("SELECT COUNT(DISTINCT LOWER(TRIM(a.ville))) FROM Annonce a WHERE a.statutValidation = :statut AND a.ville IS NOT NULL AND TRIM(a.ville) <> ''")
+    long countDistinctVilleByStatut(@Param("statut") StatutValidation statut);
 }

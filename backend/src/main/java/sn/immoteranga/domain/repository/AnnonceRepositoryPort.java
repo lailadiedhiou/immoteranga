@@ -25,4 +25,5 @@ public interface AnnonceRepositoryPort {
     long countByUtilisateurId(Long utilisateurId);
     long countByUtilisateurIdAndStatut(Long utilisateurId, StatutValidation statut);
     long countByCategorieId(Long categorieId);
+    long countDistinctVilleByStatut(StatutValidation statut);
 }

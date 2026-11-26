@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +11,9 @@ import { PropertyCardComponent } from '../../shared/components/property-card/pro
 import { PropertyService } from '../../core/services/property.service';
 import { FavoriteService } from '../../core/services/favorite.service';
 import { AuthService } from '../../core/services/auth.service';
+import { DashboardService } from '../../core/services/dashboard.service';
 import { Annonce, TypeBien } from '../../shared/models/property.model';
+import { StatistiquesPubliques } from '../../shared/models/dashboard.model';
 
 interface PropertyType {
   type: TypeBien;
@@ -58,6 +60,7 @@ const STEPS: Step[] = [
 ];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-home',
   standalone: true,
   imports: [
@@ -80,6 +83,10 @@ export class HomeComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly dashboardService = inject(DashboardService);
+
+  /** Chiffres réels du hero ; null tant qu'ils ne sont pas chargés. */
+  stats: StatistiquesPubliques | null = null;
 
   propertyTypes = PROPERTY_TYPES;
   steps = STEPS;
@@ -106,6 +113,7 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.loadStats();
     this.loadLatestProperties();
     if (this.isLoggedIn) {
       this.loadFavorites();
@@ -157,6 +165,13 @@ export class HomeComponent implements OnInit {
         },
       });
     }
+  }
+
+  private loadStats(): void {
+    this.dashboardService.getStatistiquesPubliques().subscribe({
+      next: (stats) => (this.stats = stats),
+      error: () => (this.stats = null),
+    });
   }
 
   private loadFavorites(): void {
