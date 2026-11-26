@@ -3,6 +3,7 @@ package sn.immoteranga.application.service.impl;
 import org.springframework.stereotype.Service;
 import sn.immoteranga.application.dto.DashboardAdminDto;
 import sn.immoteranga.application.dto.DashboardProprietaireDto;
+import sn.immoteranga.application.dto.StatistiquesPubliquesDto;
 import sn.immoteranga.application.service.DashboardApplicationService;
 import sn.immoteranga.domain.enums.Role;
 import sn.immoteranga.domain.enums.StatutSignalement;
@@ -55,6 +56,16 @@ public class DashboardApplicationServiceImpl implements DashboardApplicationServ
                 .visitesAcceptees(demandeVisiteRepository.countByStatut(StatutVisite.ACCEPTEE))
                 .visitesRefusees(demandeVisiteRepository.countByStatut(StatutVisite.REFUSEE))
                 .visitesEnAttente(demandeVisiteRepository.countByStatut(StatutVisite.EN_ATTENTE))
+                .build();
+    }
+
+    @Override
+    public StatistiquesPubliquesDto getStatistiquesPubliques() {
+        return StatistiquesPubliquesDto.builder()
+                .totalAnnonces(annonceRepository.countByStatut(StatutValidation.VALIDEE))
+                .totalProprietaires(utilisateurRepository.countByRole(Role.PROPRIETAIRE)
+                        + utilisateurRepository.countByRole(Role.AGENCE))
+                .totalVilles(annonceRepository.countDistinctVilleByStatut(StatutValidation.VALIDEE))
                 .build();
     }
 }

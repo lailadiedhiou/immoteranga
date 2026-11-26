@@ -30,20 +30,20 @@
       </div>
 
       <!-- Quick stats -->
-      <div class="hero__stats">
+      <div class="hero__stats" *ngIf="stats">
         <div class="hero__stat">
-          <span class="hero__stat-number">1000+</span>
-          <span class="hero__stat-label">Annonces</span>
+          <span class="hero__stat-number">{{ stats.totalAnnonces }}</span>
+          <span class="hero__stat-label">{{ stats.totalAnnonces > 1 ? 'Annonces' : 'Annonce' }}</span>
         </div>
         <div class="hero__stat-divider"></div>
         <div class="hero__stat">
-          <span class="hero__stat-number">500+</span>
-          <span class="hero__stat-label">Propriétaires</span>
+          <span class="hero__stat-number">{{ stats.totalProprietaires }}</span>
+          <span class="hero__stat-label">{{ stats.totalProprietaires > 1 ? 'Propriétaires' : 'Propriétaire' }}</span>
         </div>
         <div class="hero__stat-divider"></div>
         <div class="hero__stat">
-          <span class="hero__stat-number">7+</span>
-          <span class="hero__stat-label">Régions</span>
+          <span class="hero__stat-number">{{ stats.totalVilles }}</span>
+          <span class="hero__stat-label">{{ stats.totalVilles > 1 ? 'Villes' : 'Ville' }}</span>
         </div>
       </div>
     </div>

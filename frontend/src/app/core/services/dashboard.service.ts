@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
-import { DashboardAdmin, DashboardProprietaire } from '../../shared/models/dashboard.model';
+import { DashboardAdmin, DashboardProprietaire, StatistiquesPubliques } from '../../shared/models/dashboard.model';
 
 @Injectable({
   providedIn: 'root'
@@ -16,5 +16,10 @@ export class DashboardService {
 
   getProprietaireDashboard(): Observable<DashboardProprietaire> {
     return this.api.get<DashboardProprietaire>('/dashboard/proprietaire');
+  }
+
+  /** Statistiques publiques (accessible sans connexion). */
+  getStatistiquesPubliques(): Observable<StatistiquesPubliques> {
+    return this.api.get<StatistiquesPubliques>('/dashboard/public');
   }
 }
