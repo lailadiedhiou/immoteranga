@@ -30,7 +30,7 @@
       [matTooltip]="isFavorited ? 'Retirer des favoris' : 'Ajouter aux favoris'"
       [attr.aria-label]="isFavorited ? 'Retirer des favoris' : 'Ajouter aux favoris'"
     >
-      <mat-icon>{{ isFavorited ? 'favorite' : 'favorite_border' }}</mat-icon>
+      <mat-icon [class.favorite]="isFavorited">{{ isFavorited ? 'favorite' : 'favorite_border' }}</mat-icon>
     </button>
   </div>
 
