@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, OnDestroy, Inject } from '@angular/core';
+import { Component, OnInit, inject, OnDestroy, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -19,6 +19,7 @@ export interface CategoryDialogData {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-category-dialog',
   standalone: true,
   imports: [CommonModule, FormsModule, MatDialogModule, MatButtonModule, MatIconModule],
@@ -65,6 +66,7 @@ export class CategoryDialogComponent {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin-categories',
   standalone: true,
   imports: [

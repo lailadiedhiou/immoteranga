@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'app-owner-dialog',
     standalone: true,
     imports: [MatDialogModule, MatIconModule, MatButtonModule],
