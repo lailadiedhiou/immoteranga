@@ -3,16 +3,19 @@ $navbar-height: 64px;
 $navbar-bg: #ffffff;
 $navbar-z: 1000;
 
+// L'hôte reste dans le flux et réserve la hauteur de la barre,
+// pour que le contenu des pages ne passe pas sous la navbar fixe.
 :host {
   display: block;
+  height: $navbar-height;
+}
+
+.navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: $navbar-z;
-}
-
-.navbar {
   background-color: $navbar-bg;
   height: $navbar-height;
   transition: box-shadow 250ms ease;
