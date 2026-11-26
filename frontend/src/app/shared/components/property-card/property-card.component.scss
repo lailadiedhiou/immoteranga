@@ -111,7 +111,7 @@ $placeholder-bg: #eceff1;
     }
 
     // Active (favorited) state
-    .mat-icon.favorite {
+    mat-icon.favorite {
       color: var(--color-danger);
     }
   }

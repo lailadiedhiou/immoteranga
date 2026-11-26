@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -15,6 +15,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { Annonce } from '../../shared/models/property.model';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-search',
   standalone: true,
   imports: [
@@ -221,7 +222,7 @@ export class SearchComponent implements OnInit, OnDestroy {
   private loadFavoriteStatuses(): void {
     this.favoriteService.getFavorites().subscribe({
       next: (favorites) => {
-        this.favoritedIds = new Set(favorites.map(f => f.annonceId));
+        this.favoritedIds = new Set((favorites || []).map(f => f.annonce?.id ?? f.annonceId));
       },
       error: () => {
         this.favoritedIds = new Set();

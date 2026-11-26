@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,6 +11,7 @@ import { FavoriteService } from '../../core/services/favorite.service';
 import { Favori } from '../../shared/models/favorite.model';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-favorites',
   standalone: true,
   imports: [
@@ -44,11 +45,12 @@ export class FavoritesComponent implements OnInit {
   }
 
   onToggleFavorite(propertyId: number): void {
-    const fav = this.favorites.find(f => f.annonceId === propertyId);
+    const fav = this.favorites.find(f => (f.annonce?.id ?? f.annonceId) === propertyId);
     if (!fav) return;
 
     this.removingId = fav.id;
-    this.favoriteService.removeFavorite(fav.id).subscribe({
+    // L'API supprime un favori à partir de l'id de l'annonce (DELETE /favoris/{annonceId})
+    this.favoriteService.removeFavorite(propertyId).subscribe({
       next: () => {
         this.favorites = this.favorites.filter(f => f.id !== fav.id);
         this.removingId = null;
