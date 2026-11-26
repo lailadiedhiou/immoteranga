@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, OnDestroy } from '@angular/core';
+import { Component, OnInit, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, ActivatedRoute } from '@angular/router';
@@ -17,6 +17,7 @@ import { Subscription } from 'rxjs';
 const ROLES = ['Tous', 'CLIENT', 'PROPRIETAIRE', 'AGENCE', 'ADMIN'];
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin-users',
   standalone: true,
   imports: [
