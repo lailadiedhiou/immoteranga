@@ -36,6 +36,13 @@ public class AnnonceDto {
     private StatutValidation statutValidation;
     private Long utilisateurId;
     private String utilisateurNom;
+    private String utilisateurPrenom;
+    private String utilisateurNomFamille;
+    private String utilisateurEmail;
+    private String utilisateurTelephone;
+    private String utilisateurNomAgence;
+    private String utilisateurAdresse;
+    private String utilisateurRole;
     private List<PhotoDto> photos;
     private LocalDateTime dateCreation;
 }
