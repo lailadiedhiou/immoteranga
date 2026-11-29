@@ -59,6 +59,13 @@ export interface Annonce {
   proprietaireNom?: string;
   utilisateurId?: number;
   utilisateurNom?: string;
+  utilisateurPrenom?: string;
+  utilisateurNomFamille?: string;
+  utilisateurEmail?: string;
+  utilisateurTelephone?: string;
+  utilisateurNomAgence?: string;
+  utilisateurAdresse?: string;
+  utilisateurRole?: string;
   categorieId?: number;
   categorieNom?: string;
   caracteristiques?: Record<string, string>;

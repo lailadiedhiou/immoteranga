@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectorRef, ChangeDetectionStrategy, ElementRef, ViewChild } from '@angular/core';
+import L from 'leaflet';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -24,6 +25,17 @@ import { MotifSignalement } from '../../../shared/models/report.model';
 import { OwnerDialogComponent } from '../../../shared/components/owner-dialog/owner-dialog.component';
 import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
 import { FooterComponent } from '../../../shared/components/footer/footer.component';
+// Icône Leaflet par défaut (les chemins relatifs du package ne sont pas servis par Angular)
+const MAP_MARKER_ICON = L.icon({
+  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
 interface TypeBienLabel {
   value: TypeBien;
   label: string;
@@ -123,6 +135,19 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
   }));
 
   private routeSub?: Subscription;
+  private map: L.Map | null = null;
+
+  /**
+   * Le conteneur de la carte est dans un *ngIf : le setter est appelé quand il
+   * apparaît (annonce chargée) ou disparaît (rechargement, autre annonce).
+   */
+  @ViewChild('propertyMap')
+  set mapContainer(el: ElementRef<HTMLElement> | undefined) {
+    this.destroyMap();
+    if (el) {
+      this.initMap(el.nativeElement);
+    }
+  }
 
   TypeOperation = TypeOperation;
   Disponibilite = Disponibilite;
@@ -200,7 +225,14 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
   }
 
   get ownerRole(): string {
-    return '';
+    switch (this.property?.utilisateurRole) {
+      case 'AGENCE':
+        return 'Agence';
+      case 'PROPRIETAIRE':
+        return 'Propriétaire';
+      default:
+        return '';
+    }
   }
 
   get hasCoordinates(): boolean {
@@ -229,14 +261,16 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
   showOwnerInfo(): void {
     if (!this.property) return;
 
+    const p = this.property;
     const ownerData = {
-      prenom: (this.property as any).utilisateurPrenom || '',
-      nom: (this.property as any).utilisateurNom || '',
-      email: (this.property as any).utilisateurEmail || 'Non disponible',
-      telephone: (this.property as any).utilisateurTelephone || 'Non disponible',
-      nomAgence: (this.property as any).utilisateurNomAgence || null,
-      adresse: (this.property as any).utilisateurAdresse || null,
-      role: this.ownerRole || 'PROPRIETAIRE'
+      prenom: p.utilisateurPrenom || '',
+      // Si le prénom manque, on retombe sur le nom complet pour ne pas afficher un titre vide
+      nom: p.utilisateurPrenom ? (p.utilisateurNomFamille || '') : this.ownerName,
+      email: p.utilisateurEmail || 'Non disponible',
+      telephone: p.utilisateurTelephone || null,
+      nomAgence: p.utilisateurNomAgence || null,
+      adresse: p.utilisateurAdresse || null,
+      role: this.ownerRole || 'Propriétaire'
     };
 
     this.dialog.open(OwnerDialogComponent, {
@@ -257,6 +291,38 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.routeSub?.unsubscribe();
+    this.destroyMap();
+  }
+
+  // ===== Map =====
+  private initMap(container: HTMLElement): void {
+    const lat = this.property?.latitude;
+    const lng = this.property?.longitude;
+    if (lat == null || lng == null) return;
+
+    this.map = L.map(container, { scrollWheelZoom: false }).setView([lat, lng], 15);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(this.map);
+
+    const label = [this.property.adresse, this.property.quartier, this.property.ville]
+      .filter(Boolean)
+      .join(', ');
+    const marker = L.marker([lat, lng], { icon: MAP_MARKER_ICON }).addTo(this.map);
+    if (label) {
+      const popup = document.createElement('span');
+      popup.textContent = label; // textContent : pas d'injection HTML depuis les données
+      marker.bindPopup(popup);
+    }
+
+    // Le conteneur vient d'être inséré : on laisse le layout se stabiliser avant de recalculer la taille
+    setTimeout(() => this.map?.invalidateSize(), 0);
+  }
+
+  private destroyMap(): void {
+    this.map?.remove();
+    this.map = null;
   }
 
   // ===== Photo Gallery =====

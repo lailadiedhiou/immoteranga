@@ -104,6 +104,14 @@ public class FavoriApplicationServiceImpl implements FavoriApplicationService {
                 .utilisateurNom(annonce.getUtilisateur() != null
                         ? annonce.getUtilisateur().getPrenom() + " " + annonce.getUtilisateur().getNom()
                         : null)
+                .utilisateurPrenom(annonce.getUtilisateur() != null ? annonce.getUtilisateur().getPrenom() : null)
+                .utilisateurNomFamille(annonce.getUtilisateur() != null ? annonce.getUtilisateur().getNom() : null)
+                .utilisateurEmail(annonce.getUtilisateur() != null ? annonce.getUtilisateur().getEmail() : null)
+                .utilisateurTelephone(annonce.getUtilisateur() != null ? annonce.getUtilisateur().getTelephone() : null)
+                .utilisateurNomAgence(annonce.getUtilisateur() != null ? annonce.getUtilisateur().getNomAgence() : null)
+                .utilisateurAdresse(annonce.getUtilisateur() != null ? annonce.getUtilisateur().getAdresse() : null)
+                .utilisateurRole(annonce.getUtilisateur() != null && annonce.getUtilisateur().getRole() != null
+                        ? annonce.getUtilisateur().getRole().name() : null)
                 .photos(photoDtos)
                 .dateCreation(annonce.getDateCreation())
                 .build();
