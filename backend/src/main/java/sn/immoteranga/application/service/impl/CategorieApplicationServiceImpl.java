@@ -3,7 +3,9 @@ package sn.immoteranga.application.service.impl;
 import org.springframework.stereotype.Service;
 import sn.immoteranga.application.dto.CategorieBienDto;
 import sn.immoteranga.application.service.CategorieApplicationService;
+import sn.immoteranga.domain.model.Annonce;
 import sn.immoteranga.domain.model.CategorieBien;
+import sn.immoteranga.domain.enums.StatutValidation;
 import sn.immoteranga.domain.repository.AnnonceRepositoryPort;
 import sn.immoteranga.domain.repository.CategorieBienRepositoryPort;
 
@@ -54,9 +56,34 @@ public class CategorieApplicationServiceImpl implements CategorieApplicationServ
 
     @Override
     public List<CategorieBienDto> findAll() {
+        assignMissingCategories();
         return categorieRepository.findAll().stream()
                 .map(this::toDto)
                 .toList();
+    }
+
+    private void assignMissingCategories() {
+        List<CategorieBien> categories = categorieRepository.findAll();
+        for (Annonce annonce : annonceRepository.findAll()) {
+            if (annonce.getCategorie() != null) {
+                continue;
+            }
+            String expectedName = switch (annonce.getTypeBien()) {
+                case APPARTEMENT -> "Appartement";
+                case MAISON -> "Maison";
+                case VILLA -> "Villa";
+                case TERRAIN -> "Terrain";
+                case BUREAU -> "Bureau";
+                case LOCAL_COMMERCIAL -> "Local Commercial";
+            };
+            categories.stream()
+                    .filter(categorie -> expectedName.equalsIgnoreCase(categorie.getNom()))
+                    .findFirst()
+                    .ifPresent(categorie -> {
+                        annonce.setCategorie(categorie);
+                        annonceRepository.save(annonce);
+                    });
+        }
     }
 
     @Override
@@ -71,7 +98,8 @@ public class CategorieApplicationServiceImpl implements CategorieApplicationServ
                 .id(categorie.getId())
                 .nom(categorie.getNom())
                 .description(categorie.getDescription())
-                .nombreAnnonces(annonceRepository.countByCategorieId(categorie.getId()))
+                .nombreAnnonces(annonceRepository.countByCategorieIdAndStatut(
+                        categorie.getId(), StatutValidation.VALIDEE))
                 .build();
     }
 }

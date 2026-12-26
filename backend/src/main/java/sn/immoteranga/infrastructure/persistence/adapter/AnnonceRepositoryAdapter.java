@@ -160,7 +160,12 @@ public class AnnonceRepositoryAdapter implements AnnonceRepositoryPort {
 
     @Override
     public long countByCategorieId(Long categorieId) {
-        return jpaRepository.countByCategorie_Id(categorieId);
+        return jpaRepository.countByCategorieId(categorieId);
+    }
+
+    @Override
+    public long countByCategorieIdAndStatut(Long categorieId, StatutValidation statut) {
+        return jpaRepository.countByCategorieIdAndStatut(categorieId, statut);
     }
 
     @Override
