@@ -3,7 +3,7 @@
 Plateforme web de gestion et de modération d'annonces immobilières au Sénégal (mémoire de Licence 3, IPG/ISTI).
 
 ## Technologies
-- **Backend** : Java 21, Spring Boot 3.2.4, Spring Security (JWT), Spring Data JPA, architecture hexagonale (`domain`, `application`, `infrastructure`)
+- **Backend** : Java 21, Spring Boot 4.1.1, Spring Security (JWT), Spring Data JPA, architecture hexagonale (`domain`, `application`, `infrastructure`)
 - **Base de données** : MySQL 8.0 (environnement cible) ; H2 en mémoire pour le développement
 - **Frontend** : Angular 22, TypeScript, Angular Material, Leaflet
 - **Déploiement** : Docker et Docker Compose (MySQL, backend, frontend servi par Nginx)

@@ -68,7 +68,7 @@ Les numéros de ligne valent pour les fichiers livrés ; ils bougent si vous mod
 - Les e-mails et téléphones des propriétaires apparaissent encore dans les annonces publiques (`AnnonceDto`) : à masquer si vous voulez aller plus loin.
 
 ## Cohérence avec le mémoire (à corriger côté Word)
-- **Spring Boot :** le `pom.xml` indique la version **3.2.4**, le § 4.1 du mémoire dit « Spring Boot 4.1 ».
+- **Spring Boot :** le `pom.xml` indique la version **4.1.1** ; le § 4.1 du mémoire peut mentionner « Spring Boot 4.1 » ou préciser **4.1.1** pour être exact.
 - **Initialiseurs de données :** `DataInitializer` = profil **dev**, `ProdDataInitializer` = profil **prod** (annexe H.2 et H.4 à corriger).
 - **Algorithme JWT :** la clé fait plus de 512 bits, donc la signature est très probablement **HS512**, pas HMAC-SHA256 comme écrit au § 3.6 et dans le glossaire. Collez un jeton sur jwt.io et lisez `alg`.
 - **Clé JWT / mots de passe :** le mémoire peut préciser qu'ils sont désormais fournis par variables d'environnement.
