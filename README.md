@@ -1,52 +1,28 @@
 # ImmoTeranga
 
-Plateforme immobilière moderne conçue pour faciliter la recherche, la vente et la gestion de biens immobiliers.
+Plateforme web de gestion et de modération d'annonces immobilières au Sénégal (mémoire de Licence 3, IPG/ISTI).
 
----
+## Technologies
+- **Backend** : Java 21, Spring Boot 3.2.4, Spring Security (JWT), Spring Data JPA, architecture hexagonale (`domain`, `application`, `infrastructure`)
+- **Base de données** : MySQL 8.0 (environnement cible) ; H2 en mémoire pour le développement
+- **Frontend** : Angular 22, TypeScript, Angular Material, Leaflet
+- **Déploiement** : Docker et Docker Compose (MySQL, backend, frontend servi par Nginx)
 
-## 🔗 Lien du dépôt
-
-- **Dépôt GitHub / GitLab** : [https://github.com/lailadiedhiou/immoteranga](https://github.com/lailadiedhiou/immoteranga)  
-
----
-
-## 🛠️ Stack Technique
-
-### Backend
-- **Langage** : Java (JDK 17+)
-- **Framework** : Spring Boot
-- **Gestionnaire de dépendances & Build** : Maven / Gradle
-- **Persistance & Base de données** : Spring Data JPA, PostgreSQL (ou MySQL)
-- **Sécurité** : Spring Security & JWT
-
-### Frontend
-- **Environnement d'exécution** : Node.js (v18+)
-- **Langage & Frameworks** : JavaScript / TypeScript, React (ou Next.js / Vue.js)
-- **Gestionnaire de paquets** : npm / yarn / pnpm
-- **Styling** : CSS / Tailwind CSS / Styled Components
-
-### Outils & Environnement
-- **IDE recommandés** : VS Code, IntelliJ IDEA
-- **Conteneurisation** : Docker & Docker Compose
-- **Gestion de versions** : Git & GitHub / GitLab
-
----
-
-## 🚀 Démarrage Rapide
-
-### Prérequis
-- [Java Development Kit (JDK 17+)](https://www.oracle.com/java/technologies/downloads/)
-- [Node.js](https://nodejs.org/) (version 18 ou supérieure)
-- [Git](https://git-scm.com/)
-
-### Cloner le projet
+## Lancer en développement (H2)
 ```bash
-git clone https://github.com/lailadiedhiou/immoteranga.git
-cd immoteranga
+cd backend
+mvn spring-boot:run -Dspring-boot.run.profiles=dev     # http://localhost:8080 (Swagger : /swagger-ui.html)
+
+cd frontend
+bun install && bun start                                # http://localhost:4200
 ```
 
----
+## Lancer avec Docker Compose
+```bash
+cp .env.example .env        # puis remplacer toutes les valeurs (mots de passe, JWT_SECRET)
+docker compose up --build -d
+```
+Les secrets (mots de passe, clé JWT) ne sont jamais écrits dans le code : ils viennent du fichier `.env`.
 
-## 📄 Licence
-
-Ce projet est sous licence MIT - voir le fichier LICENSE pour plus de détails.
+## Sécurité
+Voir `CORRECTIONS_SECURITE.md`.
