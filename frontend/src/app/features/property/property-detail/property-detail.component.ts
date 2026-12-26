@@ -53,9 +53,12 @@ const TYPE_BIEN_LABELS: TypeBienLabel[] = [
 ];
 
 const MOTIF_LABELS: Record<MotifSignalement, string> = {
+  [MotifSignalement.ANNONCE_SUSPECTE]: 'Annonce suspecte',
+  [MotifSignalement.INFORMATIONS_INCORRECTES]: 'Informations incorrectes',
+  [MotifSignalement.BIEN_INDISPONIBLE]: 'Bien indisponible',
   [MotifSignalement.CONTENU_INAPPROPRIE]: 'Contenu inapproprié',
-  [MotifSignalement.FRAUDE]: 'Fraude / Arnaque',
-  [MotifSignalement.DOUBLON]: 'Annonce en doublon',
+  [MotifSignalement.FRAUDE]: 'Fraude',
+  [MotifSignalement.DOUBLON]: 'Doublon',
   [MotifSignalement.INFO_FAUSSE]: 'Informations fausses',
   [MotifSignalement.PHOTOS_MENSONGERES]: 'Photos mensongères',
   [MotifSignalement.PRIX_IRREALISTE]: 'Prix irréaliste',
@@ -129,7 +132,13 @@ export class PropertyDetailComponent implements OnInit, OnDestroy {
     description: [''],
   });
 
-  motifOptions = Object.values(MotifSignalement).map(m => ({
+  motifOptions = [
+    MotifSignalement.ANNONCE_SUSPECTE,
+    MotifSignalement.INFORMATIONS_INCORRECTES,
+    MotifSignalement.BIEN_INDISPONIBLE,
+    MotifSignalement.CONTENU_INAPPROPRIE,
+    MotifSignalement.AUTRE,
+  ].map(m => ({
     value: m,
     label: MOTIF_LABELS[m],
   }));

@@ -18,12 +18,16 @@
     width: 100%;
     height: 100%;
     z-index: 1;
+    font-family: var(--font-family);
 
-    // Override leaflet styles within this context
-    ::ng-deep .leaflet-container {
-      width: 100%;
-      height: 100%;
-      font-family: var(--font-family);
+    &.leaflet-container {
+      border-radius: 0;
+    }
+
+    // Offset zoom controls below the floating filter toggle button
+    ::ng-deep .leaflet-top.leaflet-right {
+      top: 4.5rem;
+      right: 0.35rem;
     }
   }
 
@@ -80,6 +84,7 @@
     overflow: hidden;
     transform: translateX(-120%);
     opacity: 0;
+    pointer-events: none;
     transition: transform var(--transition-normal), opacity var(--transition-normal);
     display: flex;
     flex-direction: column;
@@ -87,6 +92,7 @@
     &--visible {
       transform: translateX(0);
       opacity: 1;
+      pointer-events: auto;
     }
   }
 
@@ -132,6 +138,17 @@
       padding: 1rem 1.25rem 0.75rem;
       max-height: none;
       overflow-y: auto;
+
+      &__row,
+      &__row:nth-child(2),
+      &__row:nth-child(3) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+
+      &__field--wide {
+        grid-column: 1 / -1;
+      }
 
       &__actions {
         border-top: none;
@@ -194,29 +211,6 @@
     font-weight: 500;
     color: var(--color-text-light);
   }
-
-  // ===== Attribution =====
-  &__attribution {
-    position: absolute;
-    bottom: 0.5rem;
-    right: 0.75rem;
-    z-index: 998;
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    font-size: 0.6875rem;
-    color: var(--color-text-muted);
-    background: rgba(255, 255, 255, 0.7);
-    padding: 0.25rem 0.5rem;
-    border-radius: var(--radius-sm);
-    backdrop-filter: blur(4px);
-
-    mat-icon {
-      font-size: 12px;
-      width: 12px;
-      height: 12px;
-    }
-  }
 }
 
 // ===== Spinner Animation =====
@@ -249,6 +243,11 @@
       top: auto;
       bottom: 1rem;
       right: 1rem;
+    }
+
+    &__map ::ng-deep .leaflet-top.leaflet-right {
+      top: 0.5rem;
+      right: 0.5rem;
     }
 
     &__loading {
