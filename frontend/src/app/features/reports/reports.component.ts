@@ -14,6 +14,9 @@ import { FooterComponent } from '../../shared/components/footer/footer.component
 import { Subscription } from 'rxjs';
 
 const MOTIF_OPTIONS: { value: MotifSignalement; label: string }[] = [
+  { value: MotifSignalement.ANNONCE_SUSPECTE, label: 'Annonce suspecte' },
+  { value: MotifSignalement.INFORMATIONS_INCORRECTES, label: 'Informations incorrectes' },
+  { value: MotifSignalement.BIEN_INDISPONIBLE, label: 'Bien indisponible' },
   { value: MotifSignalement.CONTENU_INAPPROPRIE, label: 'Contenu inapproprié' },
   { value: MotifSignalement.FRAUDE, label: 'Fraude' },
   { value: MotifSignalement.DOUBLON, label: 'Doublon' },
@@ -52,6 +55,8 @@ export class ReportsComponent implements OnInit, OnDestroy {
   reports: Signalement[] = [];
   motifOptions = MOTIF_OPTIONS;
   loading = true;
+  historyLoading = true;
+  historyError = '';
   submitting = false;
   error = '';
 
@@ -88,13 +93,22 @@ export class ReportsComponent implements OnInit, OnDestroy {
       })
     );
 
+    this.loadHistory();
+  }
+
+  private loadHistory(): void {
+    this.historyLoading = true;
+    this.historyError = '';
     this.subscription.add(
-      this.reportService.getReports().subscribe({
+      this.reportService.getMyReports().subscribe({
         next: (data) => {
           this.reports = data;
+          this.historyLoading = false;
         },
-        error: () => {
+        error: (err: Error) => {
           this.reports = [];
+          this.historyError = err.message || 'Impossible de charger l’historique des signalements.';
+          this.historyLoading = false;
         },
       })
     );
@@ -113,13 +127,7 @@ export class ReportsComponent implements OnInit, OnDestroy {
           this.snackBar.open('Signalement envoyé avec succès.', 'Fermer', { duration: 3000 });
           this.reportForm.reset();
           this.submitting = false;
-          // Reload reports
-          this.subscription.add(
-            this.reportService.getReports().subscribe({
-              next: (data) => { this.reports = data; },
-              error: () => { this.reports = []; },
-            })
-          );
+          this.loadHistory();
         },
         error: (err: Error) => {
           this.snackBar.open(err.message, 'Fermer', { duration: 5000 });

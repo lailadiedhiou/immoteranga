@@ -14,6 +14,10 @@ export class ReportService {
     return this.api.post<Signalement>('/signalements', data);
   }
 
+  getMyReports(): Observable<Signalement[]> {
+    return this.api.get<Signalement[]>('/signalements/mes-signalements');
+  }
+
   getReports(): Observable<Signalement[]> {
     return this.api.get<Signalement[]>('/signalements');
   }

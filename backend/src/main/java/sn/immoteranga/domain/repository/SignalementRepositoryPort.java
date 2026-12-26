@@ -10,6 +10,7 @@ public interface SignalementRepositoryPort {
     Optional<Signalement> findById(Long id);
     List<Signalement> findAll();
     List<Signalement> findByAnnonceId(Long annonceId);
+    List<Signalement> findByUtilisateurId(Long utilisateurId);
     List<Signalement> findByStatut(StatutSignalement statut);
     void deleteById(Long id);
     long count();

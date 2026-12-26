@@ -17,6 +17,7 @@ public class SignalementDto {
 
     private Long id;
     private Long utilisateurId;
+    private Long signalantId;
     private String utilisateurNom;
     private Long annonceId;
     private String annonceTitre;

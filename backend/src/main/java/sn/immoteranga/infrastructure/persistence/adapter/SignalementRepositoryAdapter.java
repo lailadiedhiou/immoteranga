@@ -37,6 +37,11 @@ public class SignalementRepositoryAdapter implements SignalementRepositoryPort {
     }
 
     @Override
+    public List<Signalement> findByUtilisateurId(Long utilisateurId) {
+        return jpaRepository.findByUtilisateurId(utilisateurId);
+    }
+
+    @Override
     public List<Signalement> findByStatut(StatutSignalement statut) {
         return jpaRepository.findByStatut(statut);
     }

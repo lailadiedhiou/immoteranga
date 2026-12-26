@@ -112,6 +112,9 @@ export class AdminReportsComponent implements OnInit, OnDestroy {
 
   getMotifLabel(motif: MotifSignalement): string {
     const labels: Record<MotifSignalement, string> = {
+      [MotifSignalement.ANNONCE_SUSPECTE]: 'Annonce suspecte',
+      [MotifSignalement.INFORMATIONS_INCORRECTES]: 'Informations incorrectes',
+      [MotifSignalement.BIEN_INDISPONIBLE]: 'Bien indisponible',
       [MotifSignalement.CONTENU_INAPPROPRIE]: 'Contenu inapproprié',
       [MotifSignalement.FRAUDE]: 'Fraude',
       [MotifSignalement.DOUBLON]: 'Doublon',

@@ -63,6 +63,13 @@ public class SignalementApplicationServiceImpl implements SignalementApplication
     }
 
     @Override
+    public List<SignalementDto> getByUtilisateurId(Long utilisateurId) {
+        return signalementRepository.findByUtilisateurId(utilisateurId).stream()
+                .map(this::toDto)
+                .toList();
+    }
+
+    @Override
     public List<SignalementDto> getByAnnonceId(Long annonceId) {
         return signalementRepository.findByAnnonceId(annonceId).stream()
                 .map(this::toDto)
@@ -93,6 +100,7 @@ public class SignalementApplicationServiceImpl implements SignalementApplication
         return SignalementDto.builder()
                 .id(signalement.getId())
                 .utilisateurId(signalement.getUtilisateur().getId())
+                .signalantId(signalement.getUtilisateur().getId())
                 .utilisateurNom(signalement.getUtilisateur().getPrenom() + " " + signalement.getUtilisateur().getNom())
                 .annonceId(signalement.getAnnonce().getId())
                 .annonceTitre(signalement.getAnnonce().getTitre())

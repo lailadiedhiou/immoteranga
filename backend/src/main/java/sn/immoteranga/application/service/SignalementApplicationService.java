@@ -12,6 +12,8 @@ public interface SignalementApplicationService {
 
     List<SignalementDto> getAll();
 
+    List<SignalementDto> getByUtilisateurId(Long utilisateurId);
+
     List<SignalementDto> getByAnnonceId(Long annonceId);
 
     SignalementDto traiter(Long id);

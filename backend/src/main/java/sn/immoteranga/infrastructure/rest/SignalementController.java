@@ -44,6 +44,14 @@ public class SignalementController {
         return ResponseEntity.ok(signalementApplicationService.getAll());
     }
 
+    @GetMapping("/mes-signalements")
+    @Operation(summary = "Lister mes signalements", description = "Retourne les signalements du client connecté")
+    public ResponseEntity<List<SignalementDto>> getMyReports(@AuthenticationPrincipal UserDetails userDetails) {
+        Utilisateur utilisateur = utilisateurRepositoryPort.findByEmail(userDetails.getUsername())
+                .orElseThrow();
+        return ResponseEntity.ok(signalementApplicationService.getByUtilisateurId(utilisateur.getId()));
+    }
+
     @GetMapping("/annonce/{annonceId}")
     @Operation(summary = "Signalements par annonce", description = "Retourne les signalements pour une annonce (admin)")
     @PreAuthorize("hasRole('ADMIN')")

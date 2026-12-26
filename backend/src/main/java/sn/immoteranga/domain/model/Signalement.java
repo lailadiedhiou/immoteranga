@@ -28,7 +28,7 @@ public class Signalement {
     private Annonce annonce;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     private MotifSignalement motif;
 
     @Column(columnDefinition = "TEXT")

@@ -10,6 +10,8 @@ public interface SignalementJpaRepository extends JpaRepository<Signalement, Lon
 
     List<Signalement> findByAnnonceId(Long annonceId);
 
+    List<Signalement> findByUtilisateurId(Long utilisateurId);
+
     List<Signalement> findByStatut(StatutSignalement statut);
 
     long countByStatut(StatutSignalement statut);

@@ -52,12 +52,22 @@
         <mat-icon>history</mat-icon> Mes signalements
       </h3>
 
-      <div *ngIf="reports.length === 0" class="empty-state-small">
+      <div *ngIf="historyLoading" class="empty-state-small">
+        <mat-spinner diameter="32"></mat-spinner>
+        <p>Chargement de l’historique...</p>
+      </div>
+
+      <div *ngIf="historyError && !historyLoading" class="error-banner">
+        <mat-icon color="warn">error_outline</mat-icon>
+        <span>{{ historyError }}</span>
+      </div>
+
+      <div *ngIf="!historyLoading && !historyError && reports.length === 0" class="empty-state-small">
         <mat-icon>folder_open</mat-icon>
         <p>Vous n'avez pas encore de signalement.</p>
       </div>
 
-      <div *ngIf="reports.length > 0" class="history-list">
+      <div *ngIf="!historyLoading && !historyError && reports.length > 0" class="history-list">
         <div *ngFor="let report of reports" class="history-item">
           <div class="history-item__header">
             <div class="history-item__info">
