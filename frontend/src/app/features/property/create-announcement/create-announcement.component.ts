@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, AbstractControl, ValidationErrors, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -26,6 +26,12 @@ const TYPE_OPERATION_OPTIONS: { value: TypeOperation; label: string }[] = [
   { value: TypeOperation.VENTE, label: 'Vente' },
   { value: TypeOperation.LOCATION, label: 'Location' },
 ];
+
+function coordinatesValidator(control: AbstractControl): ValidationErrors | null {
+  const latitude = control.get('latitude')?.value;
+  const longitude = control.get('longitude')?.value;
+  return (latitude == null) === (longitude == null) ? null : { coordinatesIncomplete: true };
+}
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -175,10 +181,10 @@ export class CreateAnnouncementComponent implements OnInit {
       ville: ['', [Validators.required, Validators.minLength(2)]],
       quartier: [''],
       adresse: ['', [Validators.required, Validators.minLength(5)]],
-      latitude: [null],
-      longitude: [null],
+      latitude: [null, [Validators.min(-90), Validators.max(90)]],
+      longitude: [null, [Validators.min(-180), Validators.max(180)]],
       nombreSallesDeBain: [null, [Validators.min(0)]],
-    });
+    }, { validators: coordinatesValidator });
   }
 
   private loadProperty(id: number): void {

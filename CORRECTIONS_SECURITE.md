@@ -66,6 +66,7 @@ Les numéros de ligne valent pour les fichiers livrés ; ils bougent si vous mod
 - `ddl-auto: update` : pratique pour un projet étudiant ; en vraie production on utiliserait des migrations (Flyway).
 - Les erreurs « métier » restent des `RuntimeException` (réponse 500) à certains endroits ; les nouveaux refus d'accès renvoient bien 403 / 404.
 - Les e-mails et téléphones des propriétaires apparaissent encore dans les annonces publiques (`AnnonceDto`) : à masquer si vous voulez aller plus loin.
+- Latitude et longitude : bornes serveur/angular (`-90..90`, `-180..180`) et obligation de fournir les deux ensemble.
 
 ## Cohérence avec le mémoire (à corriger côté Word)
 - **Spring Boot :** le `pom.xml` indique la version **4.1.1** ; le § 4.1 du mémoire peut mentionner « Spring Boot 4.1 » ou préciser **4.1.1** pour être exact.

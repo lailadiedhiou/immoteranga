@@ -221,11 +221,14 @@
             id="latitude"
             type="number"
             step="any"
+            min="-90"
+            max="90"
             class="form-control"
             formControlName="latitude"
             placeholder="Ex: 14.6937"
           />
           <span class="form-text">Optionnel — aide au positionnement sur la carte</span>
+          <span class="form-error" *ngIf="getError('latitude', 'min') || getError('latitude', 'max')">La latitude doit être comprise entre -90 et 90.</span>
         </div>
 
         <div class="ca__col">
@@ -234,10 +237,14 @@
             id="longitude"
             type="number"
             step="any"
+            min="-180"
+            max="180"
             class="form-control"
             formControlName="longitude"
             placeholder="Ex: -17.4441"
           />
+          <span class="form-error" *ngIf="getError('longitude', 'min') || getError('longitude', 'max')">La longitude doit être comprise entre -180 et 180.</span>
+          <span class="form-error" *ngIf="form.hasError('coordinatesIncomplete')">La latitude et la longitude doivent être fournies ensemble.</span>
         </div>
       </div>
     </div>
