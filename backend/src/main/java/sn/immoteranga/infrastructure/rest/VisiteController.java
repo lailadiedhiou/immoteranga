@@ -77,7 +77,12 @@ public class VisiteController {
     @GetMapping("/annonce/{annonceId}")
     @Operation(summary = "Visites par annonce", description = "Retourne les demandes de visite pour une annonce (propriétaire/agence)")
     @PreAuthorize("hasAnyRole('PROPRIETAIRE', 'AGENCE', 'ADMIN')")
-    public ResponseEntity<List<DemandeVisiteDto>> getByAnnonce(@PathVariable Long annonceId) {
-        return ResponseEntity.ok(visiteApplicationService.getByAnnonceId(annonceId));
+    public ResponseEntity<List<DemandeVisiteDto>> getByAnnonce(@PathVariable Long annonceId,
+                                                               @AuthenticationPrincipal UserDetails userDetails) {
+        Utilisateur utilisateur = utilisateurRepositoryPort.findByEmail(userDetails.getUsername())
+                .orElseThrow();
+        boolean admin = userDetails.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        return ResponseEntity.ok(visiteApplicationService.getByAnnonceId(annonceId, utilisateur.getId(), admin));
     }
 }

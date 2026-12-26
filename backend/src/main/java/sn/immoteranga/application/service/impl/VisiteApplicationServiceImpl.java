@@ -1,6 +1,8 @@
 package sn.immoteranga.application.service.impl;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import sn.immoteranga.application.dto.DemandeVisiteDto;
 import sn.immoteranga.application.dto.DemandeVisiteRequestDto;
 import sn.immoteranga.application.service.VisiteApplicationService;
@@ -67,6 +69,17 @@ public class VisiteApplicationServiceImpl implements VisiteApplicationService {
         return demandeVisiteRepository.findByAnnonceId(annonceId).stream()
                 .map(this::toDto)
                 .toList();
+    }
+
+    @Override
+    public List<DemandeVisiteDto> getByAnnonceId(Long annonceId, Long utilisateurId, boolean admin) {
+        Annonce annonce = annonceRepository.findById(annonceId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Annonce non trouvée"));
+        // Sécurité : seul le propriétaire de l'annonce (ou l'administrateur) voit ses demandes de visite
+        if (!admin && !annonce.getUtilisateur().getId().equals(utilisateurId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Cette annonce ne vous appartient pas");
+        }
+        return getByAnnonceId(annonceId);
     }
 
     @Override

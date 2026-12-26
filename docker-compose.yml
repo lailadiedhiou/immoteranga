@@ -4,12 +4,12 @@ services:
     image: mysql:8.0
     container_name: immoteranga-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Definir MYSQL_ROOT_PASSWORD dans le fichier .env}
       MYSQL_DATABASE: immoteranga
       MYSQL_USER: immoteranga
-      MYSQL_PASSWORD: immoteranga123
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Definir MYSQL_PASSWORD dans le fichier .env}
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
     networks:
@@ -26,11 +26,16 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: immoteranga-backend
+    restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: prod
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/immoteranga?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: immoteranga
-      SPRING_DATASOURCE_PASSWORD: immoteranga123
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:?Definir MYSQL_PASSWORD dans le fichier .env}
+      JWT_SECRET: ${JWT_SECRET:?Definir JWT_SECRET dans le fichier .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Definir ADMIN_PASSWORD dans le fichier .env}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?Definir DEMO_PASSWORD dans le fichier .env}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
       SPRING_DATASOURCE_DRIVER_CLASSNAME: com.mysql.cj.jdbc.Driver
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.MySQLDialect
@@ -39,7 +44,8 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - immoteranga-network
 

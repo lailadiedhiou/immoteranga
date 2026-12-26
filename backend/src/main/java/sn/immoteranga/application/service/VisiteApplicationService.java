@@ -13,6 +13,8 @@ public interface VisiteApplicationService {
 
     List<DemandeVisiteDto> getByAnnonceId(Long annonceId);
 
+    List<DemandeVisiteDto> getByAnnonceId(Long annonceId, Long utilisateurId, boolean admin);
+
     DemandeVisiteDto accepter(Long id, Long proprietaireId);
 
     DemandeVisiteDto refuser(Long id, Long proprietaireId);

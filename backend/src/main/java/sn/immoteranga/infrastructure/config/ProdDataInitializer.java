@@ -102,8 +102,7 @@ public class ProdDataInitializer implements CommandLineRunner {
 
         String adminPassword = System.getenv("ADMIN_PASSWORD");
         if (adminPassword == null || adminPassword.isBlank()) {
-            adminPassword = "Admin@2024!";
-            log.warn("[ProdDataInitializer] ADMIN_PASSWORD non defini, mot de passe par defaut utilise.");
+            throw new IllegalStateException("ADMIN_PASSWORD doit etre defini (variable d'environnement) pour creer le compte administrateur.");
         }
         utilisateurRepo.save(Utilisateur.builder()
                 .prenom("Admin").nom("ImmoTeranga")
@@ -111,10 +110,12 @@ public class ProdDataInitializer implements CommandLineRunner {
                 .motDePasse(encoder.encode(adminPassword))
                 .role(Role.ADMIN).adresse("Dakar, Senegal")
                 .telephone("+221770000007").actif(true).build());
-        log.info("[ProdDataInitializer] Compte admin cree : admin@immoteranga.sn (mot de passe: {})",
-                adminPassword.equals("Admin@2024!") ? "par defaut" : "personnalise");
+        log.info("[ProdDataInitializer] Compte admin cree : admin@immoteranga.sn");
 
-        String userPassword = "password123";
+        String userPassword = System.getenv("DEMO_PASSWORD");
+        if (userPassword == null || userPassword.isBlank()) {
+            throw new IllegalStateException("DEMO_PASSWORD doit etre defini (variable d'environnement) pour creer les comptes de demonstration.");
+        }
         String hashedUserPassword = encoder.encode(userPassword);
 
         list.add(sauverUtilisateur("Amadou", "Diallo",

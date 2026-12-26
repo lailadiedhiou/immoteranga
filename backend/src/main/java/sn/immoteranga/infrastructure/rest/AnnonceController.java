@@ -10,10 +10,12 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import sn.immoteranga.application.dto.AnnonceDto;
 import sn.immoteranga.application.dto.AnnonceRequestDto;
 import sn.immoteranga.application.dto.AnnonceUpdateDto;
 import sn.immoteranga.application.service.AnnonceApplicationService;
+import sn.immoteranga.domain.enums.StatutValidation;
 import sn.immoteranga.domain.enums.TypeBien;
 import sn.immoteranga.domain.enums.TypeOperation;
 import sn.immoteranga.domain.model.Utilisateur;
@@ -49,8 +51,9 @@ public class AnnonceController {
 
     @GetMapping("/public/{id}")
     @Operation(summary = "Détail d'une annonce publique", description = "Retourne les détails d'une annonce par son ID")
-    public ResponseEntity<AnnonceDto> getPublicAnnonce(@PathVariable Long id) {
-        return ResponseEntity.ok(annonceApplicationService.getById(id));
+    public ResponseEntity<AnnonceDto> getPublicAnnonce(@PathVariable Long id,
+                                                       @AuthenticationPrincipal UserDetails userDetails) {
+        return ResponseEntity.ok(annonceVisible(annonceApplicationService.getById(id), userDetails));
     }
 
     @GetMapping("/public/search")
@@ -84,8 +87,9 @@ public class AnnonceController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Détail d'une annonce", description = "Retourne les détails d'une annonce par son ID")
-    public ResponseEntity<AnnonceDto> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(annonceApplicationService.getById(id));
+    public ResponseEntity<AnnonceDto> getById(@PathVariable Long id,
+                                              @AuthenticationPrincipal UserDetails userDetails) {
+        return ResponseEntity.ok(annonceVisible(annonceApplicationService.getById(id), userDetails));
     }
 
     @PutMapping("/{id}")
@@ -129,5 +133,21 @@ public class AnnonceController {
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<AnnonceDto>> getAnnoncesEnAttente() {
         return ResponseEntity.ok(annonceApplicationService.getAnnoncesEnAttente());
+    }
+
+    // Sécurité : une annonce non validée n'est visible que par son propriétaire et l'administrateur.
+    // userDetails vaut null pour un visiteur non connecté.
+    private AnnonceDto annonceVisible(AnnonceDto dto, UserDetails userDetails) {
+        if (dto.getStatutValidation() == StatutValidation.VALIDEE) {
+            return dto;
+        }
+        boolean admin = userDetails != null && userDetails.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        boolean proprietaire = userDetails != null && dto.getUtilisateurEmail() != null
+                && dto.getUtilisateurEmail().equalsIgnoreCase(userDetails.getUsername());
+        if (!admin && !proprietaire) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Annonce non trouvée");
+        }
+        return dto;
     }
 }

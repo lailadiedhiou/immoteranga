@@ -14,7 +14,6 @@ import sn.immoteranga.application.dto.AuthResponseDto;
 import sn.immoteranga.application.dto.InscriptionRequestDto;
 import sn.immoteranga.application.dto.UtilisateurDto;
 import sn.immoteranga.application.service.AuthApplicationService;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import sn.immoteranga.application.service.UtilisateurApplicationService;
 import sn.immoteranga.domain.model.Utilisateur;
 import sn.immoteranga.domain.repository.UtilisateurRepositoryPort;
@@ -28,7 +27,6 @@ public class AuthController {
     private final AuthApplicationService authApplicationService;
     private final UtilisateurApplicationService utilisateurApplicationService;
     private final UtilisateurRepositoryPort utilisateurRepositoryPort;
-    private final PasswordEncoder passwordEncoder;
 
     @PostMapping("/inscription")
     @Operation(summary = "Inscrire un nouvel utilisateur", description = "Crée un compte et retourne les informations de l'utilisateur")
@@ -42,11 +40,6 @@ public class AuthController {
     public ResponseEntity<AuthResponseDto> connexion(@Valid @RequestBody AuthRequestDto request) {
         AuthResponseDto response = authApplicationService.connexion(request);
         return ResponseEntity.ok(response);
-    }
-
-    @GetMapping("/hash")
-    public ResponseEntity<String> hash(@RequestParam("pw") String pw) {
-        return ResponseEntity.ok(passwordEncoder.encode(pw));
     }
 
     @GetMapping("/me")

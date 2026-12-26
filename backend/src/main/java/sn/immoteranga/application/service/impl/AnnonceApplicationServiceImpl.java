@@ -8,6 +8,7 @@ import sn.immoteranga.domain.model.Annonce;
 import sn.immoteranga.domain.model.Photo;
 import sn.immoteranga.domain.model.Utilisateur;
 import sn.immoteranga.domain.repository.AnnonceRepositoryPort;
+import sn.immoteranga.domain.repository.CategorieBienRepositoryPort;
 import sn.immoteranga.domain.repository.UtilisateurRepositoryPort;
 
 import java.util.List;
@@ -17,11 +18,14 @@ public class AnnonceApplicationServiceImpl implements AnnonceApplicationService 
 
     private final AnnonceRepositoryPort annonceRepository;
     private final UtilisateurRepositoryPort utilisateurRepository;
+    private final CategorieBienRepositoryPort categorieRepository;
 
     public AnnonceApplicationServiceImpl(AnnonceRepositoryPort annonceRepository,
-                                          UtilisateurRepositoryPort utilisateurRepository) {
+                                          UtilisateurRepositoryPort utilisateurRepository,
+                                          CategorieBienRepositoryPort categorieRepository) {
         this.annonceRepository = annonceRepository;
         this.utilisateurRepository = utilisateurRepository;
+        this.categorieRepository = categorieRepository;
     }
 
     @Override
@@ -46,10 +50,26 @@ public class AnnonceApplicationServiceImpl implements AnnonceApplicationService 
                 .disponibilite(Disponibilite.DISPONIBLE)
                 .statutValidation(StatutValidation.EN_ATTENTE)
                 .utilisateur(utilisateur)
+                .categorie(findCategoryForType(dto.getTypeBien()))
                 .build();
 
         annonce = annonceRepository.save(annonce);
         return toDto(annonce);
+    }
+
+    private sn.immoteranga.domain.model.CategorieBien findCategoryForType(TypeBien typeBien) {
+        String expectedName = switch (typeBien) {
+            case APPARTEMENT -> "Appartement";
+            case MAISON -> "Maison";
+            case VILLA -> "Villa";
+            case TERRAIN -> "Terrain";
+            case BUREAU -> "Bureau";
+            case LOCAL_COMMERCIAL -> "Local Commercial";
+        };
+        return categorieRepository.findAll().stream()
+                .filter(categorie -> expectedName.equalsIgnoreCase(categorie.getNom()))
+                .findFirst()
+                .orElse(null);
     }
 
     @Override

@@ -29,6 +29,11 @@ public class AuthApplicationServiceImpl implements AuthApplicationService {
 
     @Override
     public UtilisateurDto inscription(InscriptionRequestDto request) {
+        // Sécurité : le rôle ADMIN ne peut jamais être choisi à l'inscription publique
+        if (request.getRole() == Role.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Le rôle ADMIN ne peut pas être choisi à l'inscription");
+        }
+
         if (utilisateurRepository.existsByEmail(request.getEmail())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Un utilisateur avec cet email existe déjà");
         }

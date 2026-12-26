@@ -13,4 +13,14 @@ spring:
       enabled: true
       path: /h2-console
       settings:
-        web-allow-others: true
+        web-allow-others: false
+
+# Valeurs réservées au développement local (H2) - jamais utilisées en production
+jwt:
+  secret: ${JWT_SECRET:***REMOVED-DEV-JWT-SECRET***}
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
