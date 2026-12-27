@@ -15,9 +15,9 @@ spring:
       settings:
         web-allow-others: false
 
-# Valeurs réservées au développement local (H2) - jamais utilisées en production
+# La clé est obligatoire et doit être fournie par l'environnement, même en développement.
 jwt:
-  secret: ${JWT_SECRET:***REMOVED-DEV-JWT-SECRET***}
+  secret: ${JWT_SECRET}
 
 springdoc:
   api-docs:
